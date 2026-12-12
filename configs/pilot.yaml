@@ -1,0 +1,41 @@
+experiment:
+  name: "pilot"
+  description: "Small, fast version of configs/study.yaml"
+  seed: 7
+  repeats: 2
+  live_replicates: 2
+
+window_days: 45
+decision_day: 7
+lifecycle_transition_days: 30
+end_of_window: "retain"
+
+sizes:
+  median_mb: 4.0
+  sigma: 1.0
+  max_mb: 64.0
+
+cohorts:
+  train:
+    process: "development"
+    n_objects: 300
+  test_development:
+    process: "development"
+    n_objects: 100
+  holdout_h1:
+    process: "age_decay"
+    n_objects: 100
+  holdout_h2:
+    process: "bursty"
+    n_objects: 100
+
+recommender:
+  model: "classifier"
+  cv_folds: 3
+  hyperparameters:
+    n_estimators: 50
+    max_depth: 3
+
+statistics:
+  alpha: 0.05
+  bootstrap_resamples: 1000

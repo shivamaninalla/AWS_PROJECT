@@ -1,0 +1,21 @@
+\begin{table}[!htb]
+\centering
+\caption{Threshold sensitivity (exploratory): the same trained classifiers with another probability threshold. Each cell: mean total regret (US\$ per 1,000 objects) / mean share of objects moved / seeds meeting the success rule, over 5 seeds.}
+\label{tab:sim-threshold}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\hline
+\textbf{Threshold} & \textbf{Development test} & \textbf{Holdout H1} & \textbf{Holdout H2} \\
+\hline
+0.3 & 0.0374 / 52.9\% / 0 of 5 & 0.0168 / 63.3\% / 5 of 5 & 0.6740 / 58.5\% / 0 of 5 \\
+0.4 & 0.0339 / 51.8\% / 0 of 5 & 0.0179 / 61.3\% / 5 of 5 & 0.6710 / 58.1\% / 0 of 5 \\
+0.5 (frozen) & 0.0319 / 50.9\% / 0 of 5 & 0.0182 / 60.4\% / 5 of 5 & 0.6690 / 57.5\% / 0 of 5 \\
+0.6 & 0.0320 / 50.0\% / 0 of 5 & 0.0188 / 59.2\% / 5 of 5 & 0.6637 / 56.5\% / 0 of 5 \\
+0.7 & 0.0330 / 47.7\% / 0 of 5 & 0.0214 / 55.7\% / 5 of 5 & 0.6190 / 53.6\% / 0 of 5 \\
+Intelligent-Tiering regret & 0.0260 & 0.0349 & 0.0046 \\
+Pricing rule regret & 0.0319 & 0.0184 & 0.6688 \\
+\hline
+\end{tabular}}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated. The study and the live run use the frozen threshold 0.5; the other values are not used for any reported result.}
+\end{table}

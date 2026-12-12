@@ -1,0 +1,17 @@
+\begin{table}[!htb]
+\centering
+\caption{Live (derived) against simulated cost of the same schedule (US\$, all replicates).}
+\label{tab:live-vs-sim}
+\small
+
+\begin{tabular}{@{}lrrrll@{}}
+\hline
+\textbf{Arm} & \textbf{Live} & \textbf{Simulated} & \textbf{Difference} & \textbf{Predicted} & \textbf{As predicted} \\
+\hline
+Lifecycle & 0.6344 & 0.6296 & 0.76\% & higher or equal & Yes \\
+Intelligent-Tiering & 0.6176 & 0.6173 & 0.05\% & higher or equal & Yes \\
+Recommender & 0.5683 & 0.5683 & 0.00\% & equal & Yes \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Live: derived from observed usage. Simulated: cost engine applied to the planned schedule and the same models. Predicted before the result: equal means within $\pm$1\%; higher or equal means a difference of at least $-$1\%.}
+\end{table}

@@ -1,0 +1,1 @@
+{"day": 24, "date_utc": "2026-11-03", "late": false, "finished_utc": "2026-11-03T06:00:32+00:00", "duration_s": 8.9, "objects": 40, "scheduled_per_arm": 40, "executed": {"lifecycle": 40, "intelligent_tiering": 40, "recommender": 40}, "errors": 0, "chunks": 1}

@@ -1,0 +1,20 @@
+\begin{table}[!htb]
+\centering
+\caption{Agreement with the hindsight oracle class, seed 42. In brackets: exact McNemar $p$ for the recommender against that arm.}
+\label{tab:sim-accuracy}
+\small
+
+\begin{tabular}{@{}lrrr@{}}
+\hline
+\textbf{Arm} & \textbf{Development test} & \textbf{Holdout H1} & \textbf{Holdout H2} \\
+\hline
+Always Standard & 50.7\% ($<$0.001) & 27.7\% ($<$0.001) & 93.7\% ($<$0.001) \\
+Always Standard-IA & 49.3\% ($<$0.001) & 72.3\% ($<$0.001) & 6.3\% ($<$0.001) \\
+Pricing rule & 86.5\% (1.000) & 82.7\% (0.625) & 45.7\% (0.219) \\
+Recommender (classifier) & 86.4\% & 82.5\% & 46.1\% \\
+Ablation (count model) & 73.3\% ($<$0.001) & 60.4\% ($<$0.001) & 63.5\% ($<$0.001) \\
+Oracle share of Standard-IA & 49.3\% & 72.3\% & 6.3\% \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated.}
+\end{table}

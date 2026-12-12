@@ -1,0 +1,55 @@
+{
+  "storage_classes": {
+    "STANDARD": {
+      "storage_gb_month": 0.023,
+      "retrieval_per_1000": 0.0004,
+      "get_per_1000": 0.0004,
+      "put_per_1000": 0.005,
+      "retrieval_per_gb": 0.0,
+      "min_storage_days": 0
+    },
+    "STANDARD_IA": {
+      "storage_gb_month": 0.0125,
+      "retrieval_per_1000": 0.001,
+      "get_per_1000": 0.001,
+      "put_per_1000": 0.01,
+      "retrieval_per_gb": 0.01,
+      "transition_in_per_1000": 0.01,
+      "min_storage_days": 30,
+      "min_object_size_kb": 128
+    },
+    "INTELLIGENT_TIERING": {
+      "storage_gb_month": 0.023,
+      "infrequent_storage_gb_month": 0.0125,
+      "monitoring_per_1000": 0.0025,
+      "monitoring_per_1000_objects_month": 0.0025,
+      "retrieval_per_1000": 0.0,
+      "get_per_1000": 0.0004,
+      "put_per_1000": 0.005,
+      "transition_in_per_1000": 0.01,
+      "idle_days_to_infrequent": 30,
+      "min_monitored_size_kb": 128,
+      "min_storage_days": 0
+    },
+    "GLACIER_INSTANT": {
+      "storage_gb_month": 0.004,
+      "retrieval_per_1000": 0.010,
+      "min_storage_days": 90,
+      "min_object_size_kb": 128
+    },
+    "GLACIER_FLEXIBLE": {
+      "storage_gb_month": 0.0036,
+      "retrieval_per_gb": 0.02,
+      "min_storage_days": 90,
+      "min_object_size_kb": 128
+    },
+    "GLACIER_DEEP_ARCHIVE": {
+      "storage_gb_month": 0.00099,
+      "retrieval_per_gb": 0.02,
+      "min_storage_days": 180,
+      "min_object_size_kb": 128
+    }
+  },
+  "days_per_month": 30,
+  "note": "USD list prices for us-east-1 / eu-west-1 (identical for the items used). The study uses STANDARD, STANDARD_IA and INTELLIGENT_TIERING only; Glacier entries are kept for the legacy savings estimator. Check every value against https://aws.amazon.com/s3/pricing/ for the live region before the live run."
+}

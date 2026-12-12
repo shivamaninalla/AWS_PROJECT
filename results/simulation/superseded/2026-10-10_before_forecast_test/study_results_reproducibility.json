@@ -1,0 +1,6 @@
+{
+  "identical": true,
+  "sha256_first": "9d4087da3721f14620e1c39b1a5d6f4416a24cebcffc16c47a7642b105ef1e29",
+  "sha256_second": "9d4087da3721f14620e1c39b1a5d6f4416a24cebcffc16c47a7642b105ef1e29",
+  "compared": "all results except the 'timestamp' field"
+}

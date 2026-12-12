@@ -1,0 +1,131 @@
+{
+  "created_utc": "2026-10-10T12:17:16+00:00",
+  "base_seed": 42,
+  "live_cohort": "holdout_h1",
+  "n_replicates": 3,
+  "n_objects": 3000,
+  "total_bytes_per_arm": 20560241151,
+  "scheduled_gets_per_arm": 3672,
+  "window_days": 45,
+  "decision_day": 7,
+  "lifecycle_transition_days": 30,
+  "replicates": [
+    {
+      "replicate": 0,
+      "seed": 42,
+      "model": "model/r0",
+      "n_objects": 1000,
+      "total_bytes_per_arm": 6815495158,
+      "scheduled_gets_per_arm": 1283,
+      "training": {
+        "cohort": "train",
+        "model": "classifier",
+        "n_train": 3000,
+        "share_standard_ia": 0.4513333333333333,
+        "oof_decision_accuracy": 0.8753333333333333,
+        "shuffled_targets": false,
+        "features": [
+          "log_size_mb",
+          "gets_total",
+          "gets_day0",
+          "gets_last_1d",
+          "gets_last_3d",
+          "active_days",
+          "days_since_last_get",
+          "trend"
+        ],
+        "hyperparameters": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "subsample": 0.9,
+          "colsample_bytree": 0.9
+        }
+      }
+    },
+    {
+      "replicate": 1,
+      "seed": 43,
+      "model": "model/r1",
+      "n_objects": 1000,
+      "total_bytes_per_arm": 6898441870,
+      "scheduled_gets_per_arm": 1275,
+      "training": {
+        "cohort": "train",
+        "model": "classifier",
+        "n_train": 3000,
+        "share_standard_ia": 0.4483333333333333,
+        "oof_decision_accuracy": 0.8696666666666667,
+        "shuffled_targets": false,
+        "features": [
+          "log_size_mb",
+          "gets_total",
+          "gets_day0",
+          "gets_last_1d",
+          "gets_last_3d",
+          "active_days",
+          "days_since_last_get",
+          "trend"
+        ],
+        "hyperparameters": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "subsample": 0.9,
+          "colsample_bytree": 0.9
+        }
+      }
+    },
+    {
+      "replicate": 2,
+      "seed": 44,
+      "model": "model/r2",
+      "n_objects": 1000,
+      "total_bytes_per_arm": 6846304123,
+      "scheduled_gets_per_arm": 1114,
+      "training": {
+        "cohort": "train",
+        "model": "classifier",
+        "n_train": 3000,
+        "share_standard_ia": 0.46266666666666667,
+        "oof_decision_accuracy": 0.871,
+        "shuffled_targets": false,
+        "features": [
+          "log_size_mb",
+          "gets_total",
+          "gets_day0",
+          "gets_last_1d",
+          "gets_last_3d",
+          "active_days",
+          "days_since_last_get",
+          "trend"
+        ],
+        "hyperparameters": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "subsample": 0.9,
+          "colsample_bytree": 0.9
+        }
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.10.4",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.2.0"
+  },
+  "sha256": {
+    "configs/study.yaml": "c38e58b2dc4ab9de62595411f1bbb4ee5ebdb7094b5b0679dfab82abcce15488",
+    "configs/pricing.json": "e9b0d85e54b98ac2dc11da405cfd1bea1fb78eba63eb17e7a3a28602f122bbb9",
+    "schedule.json": "f4e34bceff29dcc425d0ebacb755c4c7c1d46e45136eb8d701d958aabb747c69",
+    "model/r0/model.json": "15611db1ba1a41f41932978d7575d016c5ef6e8c49b2ba68363b4d23e9755303",
+    "model/r0/settings.json": "869627f5a3b572d72cf293b5da5c37d4f97a87f0c8f76ac9dcfe272200cc7482",
+    "model/r1/model.json": "d34022526035c5c8bdcbd738ddbfcca818d6b0f4f9187908e0d26e6b0fce31c4",
+    "model/r1/settings.json": "3bef291350578d184ec29341d9c48aaf70783e70795dbf09478d4aff6fa8137f",
+    "model/r2/model.json": "cb6b89801182605803ef324852ae56f7d08ede598e0afe6031014a6a6e851e07",
+    "model/r2/settings.json": "2ccae57c4b63a588f2b90c3d80f240adfb4f91bbe84c0d6c209641af43538900"
+  }
+}

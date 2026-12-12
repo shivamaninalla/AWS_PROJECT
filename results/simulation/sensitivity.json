@@ -1,0 +1,341 @@
+{
+  "seed": 42,
+  "variations": [
+    {
+      "setting": "sizes.median_mb",
+      "value": 1.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.007160074505778402,
+            "always_standard_ia": 0.7313154205491509,
+            "lifecycle": 0.2564541519250456,
+            "intelligent_tiering": 0.00771572349505536,
+            "pricing_rule": 0.010979804071026299,
+            "recommender": 0.011579345303306732,
+            "recommender_ablation": 0.009761819983959197
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.011527690999343991,
+            "always_standard_ia": 0.013771620812834427,
+            "lifecycle": 0.015186412323287502,
+            "intelligent_tiering": 0.009237407944066448,
+            "pricing_rule": 0.005490405657462776,
+            "recommender": 0.005662542627944798,
+            "recommender_ablation": 0.009882161630518735
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0011913521289281547,
+            "always_standard_ia": 0.334945723962301,
+            "lifecycle": 0.1204976909929201,
+            "intelligent_tiering": 0.003780688323119283,
+            "pricing_rule": 0.171882166267021,
+            "recommender": 0.16267960640434323,
+            "recommender_ablation": 0.01824821611695215
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "sizes.median_mb",
+      "value": 4.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.054335503654466565,
+            "always_standard_ia": 0.046808139374033365,
+            "lifecycle": 0.03843409712615833,
+            "intelligent_tiering": 0.03492126412033625,
+            "pricing_rule": 0.017567431208214912,
+            "recommender": 0.017475171974671633,
+            "recommender_ablation": 0.0255742093293041
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "sizes.median_mb",
+      "value": 16.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.13518749585477746,
+            "always_standard_ia": 9.844677242829757,
+            "lifecycle": 3.3945338565580663,
+            "intelligent_tiering": 0.09272498569721466,
+            "pricing_rule": 0.11223552909395956,
+            "recommender": 0.11210769474075846,
+            "recommender_ablation": 0.10972865702829623
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.19928693066406028,
+            "always_standard_ia": 0.15729863793654814,
+            "lifecycle": 0.11780673459006326,
+            "intelligent_tiering": 0.12219510054866747,
+            "pricing_rule": 0.05543625540414229,
+            "recommender": 0.05499349103751407,
+            "recommender_ablation": 0.07244520056551919
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.019264468220555036,
+            "always_standard_ia": 4.551792187902954,
+            "lifecycle": 1.5106766997334673,
+            "intelligent_tiering": 0.00816237326169272,
+            "pricing_rule": 2.5217594404409285,
+            "recommender": 2.5212709377535436,
+            "recommender_ablation": 2.318136395689524
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "cohorts.holdout_h1.params.max_initial_rate",
+      "value": 5.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.08028943953430205,
+            "always_standard_ia": 0.004927482712627203,
+            "lifecycle": 0.058711673422875255,
+            "intelligent_tiering": 0.05410518150469214,
+            "pricing_rule": 0.020296640910604596,
+            "recommender": 0.02030290989127532,
+            "recommender_ablation": 0.03316909770342037
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "cohorts.holdout_h1.params.max_initial_rate",
+      "value": 20.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.054335503654466565,
+            "always_standard_ia": 0.046808139374033365,
+            "lifecycle": 0.03843409712615833,
+            "intelligent_tiering": 0.03492126412033625,
+            "pricing_rule": 0.017567431208214912,
+            "recommender": 0.017475171974671633,
+            "recommender_ablation": 0.0255742093293041
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "cohorts.holdout_h1.params.max_initial_rate",
+      "value": 50.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.03159411071863398,
+            "always_standard_ia": 0.14986279639636427,
+            "lifecycle": 0.028378183648476007,
+            "intelligent_tiering": 0.018809471265072,
+            "pricing_rule": 0.01314667842226848,
+            "recommender": 0.013140393884567171,
+            "recommender_ablation": 0.017315295886330306
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "cohorts.holdout_h1.params.never_accessed_fraction",
+      "value": 0.0,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.04438193830808475,
+            "always_standard_ia": 0.048037796927896156,
+            "lifecycle": 0.02967835269430131,
+            "intelligent_tiering": 0.02666236241155155,
+            "pricing_rule": 0.019883691682621094,
+            "recommender": 0.019803935286692533,
+            "recommender_ablation": 0.025516739223483957
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    },
+    {
+      "setting": "cohorts.holdout_h1.params.never_accessed_fraction",
+      "value": 0.2,
+      "cohorts": {
+        "test_development": {
+          "total_regret_usd": {
+            "always_standard": 0.03542368549986258,
+            "always_standard_ia": 2.8186730897586205,
+            "lifecycle": 0.9698027968660332,
+            "intelligent_tiering": 0.026418162189353993,
+            "pricing_rule": 0.03959570810561329,
+            "recommender": 0.039566559831067175,
+            "recommender_ablation": 0.03828750447341278
+          },
+          "success": false
+        },
+        "holdout_h1": {
+          "total_regret_usd": {
+            "always_standard": 0.054335503654466565,
+            "always_standard_ia": 0.046808139374033365,
+            "lifecycle": 0.03843409712615833,
+            "intelligent_tiering": 0.03492126412033625,
+            "pricing_rule": 0.017567431208214912,
+            "recommender": 0.017475171974671633,
+            "recommender_ablation": 0.0255742093293041
+          },
+          "success": true
+        },
+        "holdout_h2": {
+          "total_regret_usd": {
+            "always_standard": 0.0056506621070329085,
+            "always_standard_ia": 1.2825021998621087,
+            "lifecycle": 0.4396489837357756,
+            "intelligent_tiering": 0.00476851744802035,
+            "pricing_rule": 0.7217751877886918,
+            "recommender": 0.7209206667392078,
+            "recommender_ablation": 0.5510841935394648
+          },
+          "success": false
+        }
+      }
+    }
+  ]
+}

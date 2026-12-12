@@ -1,0 +1,20 @@
+\begin{table}[!htb]
+\centering
+\caption{Tests on per-object regret of the recommender, seed 42 (1,000 objects per cohort): Friedman test over Lifecycle, Intelligent-Tiering and the recommender; Holm-corrected Wilcoxon $p$; rank-biserial $r$ (positive: the recommender has lower regret); pairs with a non-zero difference; total saving of the recommender.}
+\label{tab:sim-tests}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}llllrrll@{}}
+\hline
+\textbf{Cohort} & \textbf{Friedman $p$} & \textbf{Against} & \textbf{Holm $p$} & \textbf{$r$} & \textbf{Pairs} & \textbf{Saving, US\$ [95\% CI]} & \textbf{Success} \\
+\hline
+Dev. & $<$0.001 & LC & $<$0.001 & 0.72 & 1000 & 0.9302 [0.7466, 1.1312] & No \\
+ &  & IT & $<$0.001 & 0.51 & 1000 & -0.0131 [-0.0315, 0.0003] &  \\
+H1 & $<$0.001 & LC & $<$0.001 & 0.45 & 1000 & 0.0210 [0.0170, 0.0249] & Yes \\
+ &  & IT & $<$0.001 & 0.46 & 1000 & 0.0174 [0.0140, 0.0210] &  \\
+H2 & $<$0.001 & LC & $<$0.001 & -0.25 & 1000 & -0.2813 [-0.3615, -0.2022] & No \\
+ &  & IT & $<$0.001 & -0.64 & 1000 & -0.7162 [-0.8186, -0.6223] &  \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated. LC: Lifecycle; IT: Intelligent-Tiering. Dev.: development test cohort. Success: significant and lower total regret against both baselines.}
+\end{table}

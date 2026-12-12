@@ -1,0 +1,34 @@
+\begin{table}[!htb]
+\centering
+\caption{Cost forecast for days 7--44, per replicate: MAPE of the daily cost (\%, days with an actual cost of at least US\$0.0001), MASE (scaled by the one-step naive error on days 1--6), Wilcoxon signed-rank $p$ on the paired daily absolute errors, and the method with the significantly lower error.}
+\label{tab:live-forecast}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}lrrrrll@{}}
+\hline
+\textbf{Cohort} & \textbf{MAPE, model} & \textbf{MAPE, naive} & \textbf{MASE, model} & \textbf{MASE, naive} & \textbf{$p$} & \textbf{Lower} \\
+\hline
+r0 & 26.0 & 6.4 & 118.81 & 31.70 & $<$0.001 & naive \\
+r1 & 29.4 & 5.9 & 120.15 & 26.67 & $<$0.001 & naive \\
+r2 & 24.3 & 6.1 & 142.55 & 38.90 & $<$0.001 & naive \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Forecasts: modelled on day 7. Actual cost: derived from observed GETs and the recorded decisions. The count model was retrained from the frozen config; the retrained classifier gave the same scores as the plan's classifier.}
+\end{table}
+\begin{table}[!htb]
+\centering
+\caption{Estimated saving of the recommendation against the realised saving (US\$), per replicate.}
+\label{tab:live-forecast-saving}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}lrrr@{}}
+\hline
+\textbf{Cohort} & \textbf{Saving est., model} & \textbf{Saving est., naive} & \textbf{Realised} \\
+\hline
+r0 & 0.0017 & 0.0469 & 0.0369 \\
+r1 & -0.0026 & 0.0398 & 0.0372 \\
+r2 & 0.0009 & 0.0446 & 0.0347 \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Forecasts: modelled on day 7. Actual cost: derived from observed GETs and the recorded decisions. The count model was retrained from the frozen config; the retrained classifier gave the same scores as the plan's classifier.}
+\end{table}

@@ -1,0 +1,118 @@
+{
+  "evaluation_run": "live-2026-10-10",
+  "region": "eu-west-1",
+  "start_date_day_0": "2026-10-10",
+  "decision_day_7": "2026-10-17",
+  "lifecycle_and_intelligent_tiering_first_possible_move_day_30": "2026-11-09",
+  "last_read_day_44": "2026-11-23",
+  "replicates": {
+    "r0": 42,
+    "r1": 43,
+    "r2": 44
+  },
+  "plan_sha256_source": "results bucket run/start.json and plan/plan.json",
+  "events": [
+    {
+      "utc": "2026-10-10",
+      "event": "terraform apply (first attempt)",
+      "outcome": "failed: Lambda layer zip (64 MB) exceeds the direct-upload request limit (70,167,211 bytes)",
+      "fix": "layer published from S3 (terraform aws_s3_object.layer); no change to code or plan"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "smoke check 1 (namespace smoke/), day 7",
+      "outcome": "failed: XGBoost import error in Lambda, cause 'No module named numpy._core.tests'",
+      "root_cause": "build step removed every tests folder; numpy imports numpy._core.tests at import time",
+      "fix": "src/live/build.py keeps numpy's test folders (layer 210 MB unzipped, limit 250 MB)"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "smoke check 1, day 7 (after layer fix)",
+      "outcome": "failed: 'sklearn needs to be installed' raised by xgboost.XGBClassifier",
+      "root_cause": "the scikit-learn wrapper of XGBoost needs scikit-learn, which does not fit in the Lambda size limit",
+      "fix": "MLRecommender predicts through xgboost.Booster after both fit() and load() (one prediction path)",
+      "check": "simulation results re-run after the change: identical SHA-256 to results/simulation/study_results.json"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "smoke check 1, day 7 (after both fixes)",
+      "outcome": "passed, but none of its 3 objects was moved, so the copy to STANDARD_IA was not exercised"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "smoke check 2 (namespace smoke2/)",
+      "outcome": "passed: 3 moved + 3 kept objects; Lambda scores equal laptop scores to 1e-6; moved objects STANDARD_IA in S3; reads executed = scheduled; identical ETags across arms"
+    },
+    {
+      "utc": "2026-10-10T12:55:54Z",
+      "event": "evaluation run started (src.live.control start)",
+      "outcome": "3,000 objects x 3 arms uploaded (30 setup records, no ETag mismatch)"
+    },
+    {
+      "utc": "2026-10-10T13:00:22Z",
+      "event": "day 0 reads",
+      "outcome": "776 of 776 scheduled GETs executed per arm, 0 errors, 265.4 s"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "independent S3 listing check",
+      "outcome": "each arm: 3,000 objects under objects/, 0 missing, 0 extra, 0 wrong size, 19.15 GiB; classes STANDARD / INTELLIGENT_TIERING / STANDARD as designed; 0 objects with different content across arms"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "removal of unused code from the old (multi-class) design",
+      "detail": "moved out of the project: configs/baseline.yaml, configs/improved.yaml, scripts/, src/metadata/, src/savings/, src/recommendation/baseline.py, src/simulator/s3_simulator.py, src/simulator/workload_generator.py, src/forecasting/naive_baseline.py, src/forecasting/time_series.py, analysis/plotting.py, .env.example and their tests; unused functions removed from src/evaluation/metrics.py and analysis/statistics.py; Makefile rewritten",
+      "deployed_code": "the Lambda code package that runs the live evaluation run was built before this change; it is kept as results/live/deployed_lambda_code.zip (Lambda CodeSha256 /aZN7z0TGQWH7F6bmcnPqfqXy/cTYHPXlLo2dzYGHFg=, equal for both functions). The removed modules were only re-exported by package __init__ files and are never called by the Lambda handlers",
+      "check": "simulation study and sensitivity analysis re-run after the change: results identical to results/simulation/study_results.json and sensitivity.json (SHA-256 of all fields except the timestamp); 76 tests pass",
+      "not_changed": "configs/pricing.json is a frozen input of the live plan (hash in plan.json), so its unused Glacier entries are left in place until the run ends"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "inventory reading made fail-loud before any inventory report existed",
+      "root_cause": "code review found that src/live/analysis.py silently used the upload class for an object missing from an inventory snapshot, skipped missing inventory data files, did not decode URL-encoded inventory keys, and treated any tier name other than INFREQUENT as not infrequent",
+      "fix": "keys are URL-decoded; missing data files, objects missing from a used snapshot and storage-class or tier values outside the expected set are counted in data_quality.json; src/live/validate.py has a new hard check 'inventory_integrity'",
+      "check": "3 new tests reproduce each failure; 86 tests pass",
+      "follow_up": "when the first real inventory reports arrive (expected 11-12 Oct), run the analysis on a download and confirm 0 missing objects and 0 unexpected values for every arm"
+    },
+    {
+      "utc": "2026-10-10",
+      "event": "alert email subscription confirmed and tested",
+      "outcome": "confirmation email re-sent; the student confirmed it; subscription status changed from PendingConfirmation to confirmed; a test message was published to the alert topic (SNS MessageId 81f11e11-f268-5674-baa7-7d55ac56bd08)"
+    }
+  ],
+  "exclusions_fixed_before_results": [
+    "objects under smoke/ and smoke2/ (smoke checks) are not part of the evaluation run and are excluded by key prefix; the Lifecycle rule only covers objects/"
+  ],
+  "open_items": [
+    "first S3 Inventory reports are expected within 48 hours",
+    "confirm the first real S3 Inventory reports parse with 0 missing objects and 0 unexpected values (expected 11-12 Oct)"
+  ],
+  "design_decisions": [
+    {
+      "utc": "2026-10-10",
+      "decision": "IBM Cloud Object Storage trace replay not added",
+      "reason": "the traces (SNIA IOTTA, Eytan et al. 2020) require accepting SNIA's download terms, which only the student can do; the live run had to start to keep the 30-day Intelligent-Tiering clock",
+      "consequence": "stated as a limitation: the H1 workload is synthetic; its decay (f4, Muralidhar et al. 2014) and popularity (Breslau et al. 1999) parameters come from published trace characterisations, and object sizes are a documented assumption checked by results/simulation/sensitivity.json"
+    },
+    {
+      "utc": "2026-10-10",
+      "decision": "repetition of the live run by 3 parallel replicates (seeds 42, 43, 44) instead of sequential repeats",
+      "reason": "one live run needs a 45-day window; sequential repeats cannot finish before the 10 Dec 2026 deadline",
+      "consequence": "run-to-run variation is measured across the 3 replicates within one window; variation across different time windows or regions is not measured (limitation)"
+    },
+    {
+      "utc": "2026-10-10",
+      "decision": "forecast significance test added, and the cost forecast also scored on the live run",
+      "reason": "the approved proposal (CA2) requires a forecast error that is statistically significantly better than naive persistence (Beck et al., 2025); the artefact only compared MAPE values, and the live analysis had no forecasting part",
+      "change": "src/forecasting/cost_forecast.py: two-sided Wilcoxon signed-rank test on the paired daily absolute errors (model vs naive, 38 days), result field model_significantly_better_than_naive; saving_mae_per_moved_object_usd is now null (N/A) instead of 0 when no object is moved. src/live/analysis.py: for a finished run, the count model is retrained from the config whose hash is in plan.json and scored on the observed GETs; the retrained classifier must give the same scores as the plan's classifier (checked: maximum score difference 0.0 for replicate r0 on 2026-10-10).",
+      "timing": "made before any live result existed (live run on day 0). The simulated forecast MAPE values had been seen; the test itself was specified in the proposal before any result, so this aligns the artefact with the proposal rather than choosing a test after the fact",
+      "check": "simulation study re-run: every previously stored value is unchanged (comparison of all fields except the new ones and the timestamp); the earlier files are kept in results/simulation/superseded/2026-10-10_before_forecast_test/; reproducibility check identical = true; 83 tests pass"
+    },
+    {
+      "utc": "2026-10-10",
+      "decision": "operational overhead metric of the proposal not measured",
+      "reason": "CA2 listed 'operational overhead (compute time/cost of running the framework)' compared qualitatively with manual review time; no measurement of manual review time exists, and inventing one would repeat the senior's modelled 30-minute mistake",
+      "consequence": "reported as N/A and as a change from the proposal. The Lambda run time per day is observed in the read records (seconds per day) and can be reported as the framework's own run time, without any comparison with manual work"
+    }
+  ]
+}

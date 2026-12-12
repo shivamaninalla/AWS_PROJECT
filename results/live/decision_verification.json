@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-25T15:25:20+00:00",
+  "objects_compared": 3000,
+  "mismatches": [],
+  "moved_per_replicate": {
+    "r0": 604,
+    "r1": 597,
+    "r2": 610
+  },
+  "copy_failures": []
+}

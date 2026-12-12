@@ -1,0 +1,117 @@
+{
+  "all_hard_checks_passed": true,
+  "checks": {
+    "reads_recount": {
+      "passed": true,
+      "objects_compared": 3000,
+      "mismatches": []
+    },
+    "totals": {
+      "passed": true,
+      "tolerance_usd": 3e-07,
+      "arms": {
+        "lifecycle": {
+          "resummed": 0.6343879902000001,
+          "reported": 0.6343879919906408,
+          "abs_diff": 1.7906406357681703e-09
+        },
+        "intelligent_tiering": {
+          "resummed": 0.617633347799998,
+          "reported": 0.6176333482688676,
+          "abs_diff": 4.68869609804301e-10
+        },
+        "recommender": {
+          "resummed": 0.5683479924000009,
+          "reported": 0.5683479916498259,
+          "abs_diff": 7.501750332039592e-10
+        },
+        "pricing_rule_modelled": {
+          "resummed": 0.5694032035000011,
+          "reported": 0.5694032024299287,
+          "abs_diff": 1.0700723640511e-09
+        }
+      }
+    },
+    "reproducible": {
+      "passed": true,
+      "files": {
+        "summary.json": true,
+        "data_quality.json": true,
+        "per_object.csv": true
+      }
+    },
+    "access_logs_vs_lambda": {
+      "passed": null,
+      "note": "reported only; S3 server access logs are best-effort",
+      "mismatch_days": {
+        "lifecycle": [],
+        "intelligent_tiering": [],
+        "recommender": []
+      },
+      "access_log_total": {
+        "lifecycle": 3672,
+        "intelligent_tiering": 3672,
+        "recommender": 3672
+      },
+      "lambda_total": {
+        "lifecycle": 3672,
+        "intelligent_tiering": 3672,
+        "recommender": 3672
+      }
+    },
+    "placement_coverage": {
+      "passed": null,
+      "day_source": {
+        "lifecycle": {
+          "inventory": 45,
+          "carried_forward": 0,
+          "setup_record": 0
+        },
+        "intelligent_tiering": {
+          "inventory": 45,
+          "carried_forward": 0,
+          "setup_record": 0
+        },
+        "recommender": {
+          "inventory": 45,
+          "carried_forward": 0,
+          "setup_record": 0
+        }
+      },
+      "inventory_snapshots": {
+        "lifecycle": 45,
+        "intelligent_tiering": 45,
+        "recommender": 45
+      }
+    },
+    "inventory_integrity": {
+      "passed": true,
+      "per_arm": {
+        "lifecycle": {
+          "missing_files": 0,
+          "days_with_missing_objects": {},
+          "unexpected_values": {
+            "storage_class": [],
+            "tier": []
+          }
+        },
+        "intelligent_tiering": {
+          "missing_files": 0,
+          "days_with_missing_objects": {},
+          "unexpected_values": {
+            "storage_class": [],
+            "tier": []
+          }
+        },
+        "recommender": {
+          "missing_files": 0,
+          "days_with_missing_objects": {},
+          "unexpected_values": {
+            "storage_class": [],
+            "tier": []
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1274 @@
+{
+  "experiment": {
+    "name": "study",
+    "description": "Standard vs Standard-IA recommender against Lifecycle and Intelligent-Tiering",
+    "seed": 42,
+    "repeats": 5,
+    "live_replicates": 3
+  },
+  "timestamp": "2026-10-23T13:36:09.725024",
+  "config": {
+    "experiment": {
+      "name": "study",
+      "description": "Standard vs Standard-IA recommender against Lifecycle and Intelligent-Tiering",
+      "seed": 42,
+      "repeats": 5,
+      "live_replicates": 3
+    },
+    "window_days": 45,
+    "decision_day": 7,
+    "lifecycle_transition_days": 30,
+    "end_of_window": "retain",
+    "sizes": {
+      "median_mb": 4.0,
+      "sigma": 1.0,
+      "max_mb": 64.0
+    },
+    "cohorts": {
+      "train": {
+        "process": "development",
+        "n_objects": 3000,
+        "params": {
+          "mix": {
+            "hot": 0.2,
+            "warm": 0.3,
+            "cold": 0.5
+          },
+          "daily_rate_ranges": {
+            "hot": [
+              1.0,
+              10.0
+            ],
+            "warm": [
+              0.05,
+              0.5
+            ],
+            "cold": [
+              0.0,
+              0.02
+            ]
+          }
+        }
+      },
+      "test_development": {
+        "process": "development",
+        "n_objects": 1000,
+        "params": {
+          "mix": {
+            "hot": 0.2,
+            "warm": 0.3,
+            "cold": 0.5
+          },
+          "daily_rate_ranges": {
+            "hot": [
+              1.0,
+              10.0
+            ],
+            "warm": [
+              0.05,
+              0.5
+            ],
+            "cold": [
+              0.0,
+              0.02
+            ]
+          }
+        }
+      },
+      "holdout_h1": {
+        "process": "age_decay",
+        "n_objects": 1000,
+        "params": {
+          "alpha": 1.1,
+          "tau_days": 1.0,
+          "zipf_exponent": 0.7,
+          "max_initial_rate": 20.0,
+          "never_accessed_fraction": 0.2
+        }
+      },
+      "holdout_h2": {
+        "process": "bursty",
+        "n_objects": 1000,
+        "params": {
+          "off_rate": 0.01,
+          "on_rate_range": [
+            2.0,
+            10.0
+          ],
+          "off_mean_days_range": [
+            10.0,
+            25.0
+          ],
+          "on_mean_days_range": [
+            1.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "recommender": {
+      "model": "classifier",
+      "cv_folds": 5,
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      }
+    },
+    "statistics": {
+      "alpha": 0.05,
+      "bootstrap_resamples": 10000,
+      "friedman_arms": [
+        "lifecycle",
+        "intelligent_tiering",
+        "recommender"
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "primary": {
+    "seed": 42,
+    "training": {
+      "cohort": "train",
+      "model": "classifier",
+      "n_train": 3000,
+      "share_standard_ia": 0.4513333333333333,
+      "oof_decision_accuracy": 0.8753333333333333,
+      "shuffled_targets": false,
+      "features": [
+        "log_size_mb",
+        "gets_total",
+        "gets_day0",
+        "gets_last_1d",
+        "gets_last_3d",
+        "active_days",
+        "days_since_last_get",
+        "trend"
+      ],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9
+      }
+    },
+    "training_ablation": {
+      "cohort": "train",
+      "model": "count",
+      "n_train": 3000,
+      "share_standard_ia": 0.4513333333333333,
+      "oof_decision_accuracy": 0.7546666666666667,
+      "shuffled_targets": false,
+      "features": [
+        "log_size_mb",
+        "gets_total",
+        "gets_day0",
+        "gets_last_1d",
+        "gets_last_3d",
+        "active_days",
+        "days_since_last_get",
+        "trend"
+      ],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9
+      }
+    },
+    "leakage_check": {
+      "test_cohort": "test_development",
+      "shuffled_target_accuracy": 0.427,
+      "majority_class_rate": 0.507
+    },
+    "cohorts": {
+      "test_development": {
+        "cohort": "test_development",
+        "process": "development",
+        "n_objects": 1000,
+        "oracle": {
+          "share_standard_ia": 0.493,
+          "total_cost_usd": 0.20057537503762468
+        },
+        "arms": {
+          "always_standard": {
+            "total_cost_usd": 0.2359990605374873,
+            "cost_items_usd": {
+              "storage": 0.2131570605374873,
+              "requests": 0.022842000000000005,
+              "retrieval": 0.0,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.23599906053748726
+            },
+            "total_regret_usd": 0.03542368549986258,
+            "mean_regret_usd": 3.542368549986258e-05,
+            "accuracy_vs_oracle": 0.507
+          },
+          "always_standard_ia": {
+            "total_cost_usd": 3.019248464796245,
+            "cost_items_usd": {
+              "storage": 0.11584622855298221,
+              "requests": 0.054605,
+              "retrieval": 2.848797236243263,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 3.0192484647962448
+            },
+            "total_regret_usd": 2.8186730897586205,
+            "mean_regret_usd": 0.0028186730897586205,
+            "accuracy_vs_oracle": 0.493
+          },
+          "lifecycle": {
+            "total_cost_usd": 1.170378171903658,
+            "cost_items_usd": {
+              "storage": 0.18072011654265224,
+              "requests": 0.041840800000000004,
+              "retrieval": 0.9478172553610056,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 1.170378171903658
+            },
+            "total_regret_usd": 0.9698027968660332,
+            "mean_regret_usd": 0.0009698027968660332
+          },
+          "intelligent_tiering": {
+            "total_cost_usd": 0.22699353722697868,
+            "cost_items_usd": {
+              "storage": 0.20040153722697868,
+              "requests": 0.022842000000000005,
+              "retrieval": 0.0,
+              "monitoring": 0.003750000000000002,
+              "early_deletion": 0.0,
+              "daily": 0.22699353722697874
+            },
+            "total_regret_usd": 0.026418162189353993,
+            "mean_regret_usd": 2.6418162189353992e-05
+          },
+          "pricing_rule": {
+            "total_cost_usd": 0.24017108314323796,
+            "cost_items_usd": {
+              "storage": 0.16616944781625645,
+              "requests": 0.028824000000000006,
+              "retrieval": 0.04517763532698155,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.24017108314323796
+            },
+            "total_regret_usd": 0.03959570810561329,
+            "mean_regret_usd": 3.959570810561329e-05,
+            "accuracy_vs_oracle": 0.865
+          },
+          "recommender": {
+            "total_cost_usd": 0.24014193486869187,
+            "cost_items_usd": {
+              "storage": 0.16622729439418762,
+              "requests": 0.028771600000000005,
+              "retrieval": 0.04514304047450424,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.24014193486869184
+            },
+            "total_regret_usd": 0.039566559831067175,
+            "mean_regret_usd": 3.956655983106717e-05,
+            "accuracy_vs_oracle": 0.864
+          },
+          "recommender_ablation": {
+            "total_cost_usd": 0.2388628795110375,
+            "cost_items_usd": {
+              "storage": 0.17529234265051782,
+              "requests": 0.026406400000000003,
+              "retrieval": 0.03716413686051964,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.2388628795110375
+            },
+            "total_regret_usd": 0.03828750447341278,
+            "mean_regret_usd": 3.828750447341278e-05,
+            "accuracy_vs_oracle": 0.733
+          }
+        },
+        "recommender_model": "classifier",
+        "recommender_ablation_model": "count",
+        "recommender_moved_share": 0.553,
+        "intelligent_tiering_objects_reaching_infrequent": 463,
+        "statistics": {
+          "friedman_regret": {
+            "test": "friedman",
+            "arms": [
+              "lifecycle",
+              "intelligent_tiering",
+              "recommender"
+            ],
+            "statistic": 769.7540000000008,
+            "p_value": 7.080153745948383e-168,
+            "alpha": 0.05,
+            "significant": true,
+            "n": 1000
+          },
+          "pairwise_wilcoxon_regret": [
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "intelligent_tiering",
+              "statistic": 49123.0,
+              "p_value": 1.9796768529606763e-107,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 6.250000000000342e-06,
+              "rank_biserial": 0.8037042957042957,
+              "p_holm": 5.939030558882029e-107,
+              "significant": true
+            },
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "recommender",
+              "statistic": 70020.0,
+              "p_value": 1.2297383186068764e-86,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 4.123062589205797e-05,
+              "rank_biserial": 0.7201998001998002,
+              "p_holm": 2.4594766372137528e-86,
+              "significant": true
+            },
+            {
+              "arm_a": "intelligent_tiering",
+              "arm_b": "recommender",
+              "statistic": 123536.0,
+              "p_value": 9.322330448212982e-44,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 3.75000000000001e-06,
+              "rank_biserial": 0.5063496503496504,
+              "p_holm": 9.322330448212982e-44,
+              "significant": true
+            }
+          ],
+          "mcnemar": {
+            "recommender_vs_always_standard": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 455,
+              "only_b_correct": 98,
+              "accuracy_a": 0.864,
+              "accuracy_b": 0.507,
+              "p_value": 5.957347343943992e-56,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_always_standard_ia": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 409,
+              "only_b_correct": 38,
+              "accuracy_a": 0.864,
+              "accuracy_b": 0.493,
+              "p_value": 1.182871143985131e-79,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_pricing_rule": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 2,
+              "only_b_correct": 3,
+              "accuracy_a": 0.864,
+              "accuracy_b": 0.865,
+              "p_value": 1.0,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "recommender_vs_recommender_ablation": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 175,
+              "only_b_correct": 44,
+              "accuracy_a": 0.864,
+              "accuracy_b": 0.733,
+              "p_value": 1.0959314512403615e-19,
+              "alpha": 0.05,
+              "significant": true
+            }
+          },
+          "bootstrap_savings": {
+            "recommender_vs_lifecycle": {
+              "total": 0.9302362370349659,
+              "ci_low": 0.7465506042643563,
+              "ci_high": 1.1311509694518018,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_intelligent_tiering": {
+              "total": -0.013148397641713178,
+              "ci_low": -0.03146777451815421,
+              "ci_high": 0.00026983263323019166,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_always_standard": {
+              "total": -0.0041428743312045945,
+              "ci_low": -0.02282996281154407,
+              "ci_high": 0.009843526250963838,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            }
+          },
+          "hypothesis_d": {
+            "arm": "recommender",
+            "against": "pricing_rule",
+            "wilcoxon_regret": {
+              "arm_a": "recommender",
+              "arm_b": "pricing_rule",
+              "statistic": 6.0,
+              "p_value": 0.6858304344516057,
+              "n_nonzero_pairs": 5,
+              "median_difference": 0.0,
+              "rank_biserial": -0.2,
+              "p_holm": 0.6858304344516057,
+              "significant": false
+            },
+            "mcnemar": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 2,
+              "only_b_correct": 3,
+              "accuracy_a": 0.864,
+              "accuracy_b": 0.865,
+              "p_value": 1.0,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "bootstrap_saving": {
+              "total": 2.9148274546116614e-05,
+              "ci_low": -7.114873304963162e-06,
+              "ci_high": 9.101940712276847e-05,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "total_regret_usd": {
+              "recommender": 0.039566559831067175,
+              "pricing_rule": 0.03959570810561329
+            },
+            "arm_lower_regret": true,
+            "arm_significantly_lower_regret": false
+          }
+        },
+        "forecasting_and_savings_estimate": {
+          "horizon_days": 38,
+          "actual_total_cost_usd": 0.19921736989619362,
+          "realised_saving_usd": -0.004142874331204596,
+          "actual_min_daily_cost_usd": 0.0042275229802516585,
+          "mape_floor_usd": 0.0001,
+          "mape_days_below_floor": 0,
+          "model": {
+            "daily_cost_mape": 6.1388083565100064,
+            "daily_cost_mase": 24.889232796552307,
+            "daily_cost_rmse": 0.00047193768567285364,
+            "forecast_total_cost_usd": 0.19193420807230926,
+            "estimated_saving_usd": 0.0031159833929950732,
+            "saving_mae_per_moved_object_usd": 9.85014729735498e-05
+          },
+          "naive": {
+            "daily_cost_mape": 23.15619136544535,
+            "daily_cost_mase": 91.86794640636748,
+            "daily_cost_rmse": 0.0012939885004127592,
+            "forecast_total_cost_usd": 0.15285712942168955,
+            "estimated_saving_usd": 0.04139976614329964,
+            "saving_mae_per_moved_object_usd": 8.235558856149049e-05
+          },
+          "model_beats_naive_mape": true,
+          "model_beats_naive_mase": true,
+          "model_beats_naive_saving_mae": false,
+          "daily_abs_error_test": {
+            "test": "wilcoxon_signed_rank_abs_error",
+            "n_pairs": 38,
+            "n_nonzero_pairs": 38,
+            "p_value": 2.8292871007210212e-08,
+            "alpha": 0.05,
+            "median_difference_a_minus_b": -0.0010283441750163053,
+            "rank_biserial": -0.9973009446693657,
+            "significant": true,
+            "lower_error": "model"
+          },
+          "model_significantly_better_than_naive": true
+        },
+        "success": {
+          "beats": {
+            "lifecycle": true,
+            "intelligent_tiering": false
+          },
+          "success": false
+        }
+      },
+      "holdout_h1": {
+        "cohort": "holdout_h1",
+        "process": "age_decay",
+        "n_objects": 1000,
+        "oracle": {
+          "share_standard_ia": 0.723,
+          "total_cost_usd": 0.17016384152059555
+        },
+        "arms": {
+          "always_standard": {
+            "total_cost_usd": 0.22449934517506212,
+            "cost_items_usd": {
+              "storage": 0.21898614517506212,
+              "requests": 0.0055132,
+              "retrieval": 0.0,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.22449934517506212
+            },
+            "total_regret_usd": 0.054335503654466565,
+            "mean_regret_usd": 5.433550365446656e-05,
+            "accuracy_vs_oracle": 0.277
+          },
+          "always_standard_ia": {
+            "total_cost_usd": 0.21697198089462894,
+            "cost_items_usd": {
+              "storage": 0.1190142093342729,
+              "requests": 0.011283,
+              "retrieval": 0.08667477156035602,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.2169719808946289
+            },
+            "total_regret_usd": 0.046808139374033365,
+            "mean_regret_usd": 4.680813937403337e-05,
+            "accuracy_vs_oracle": 0.723
+          },
+          "lifecycle": {
+            "total_cost_usd": 0.2085979386467539,
+            "cost_items_usd": {
+              "storage": 0.18566216656146572,
+              "requests": 0.015574400000000004,
+              "retrieval": 0.007361372085288167,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.2085979386467539
+            },
+            "total_regret_usd": 0.03843409712615833,
+            "mean_regret_usd": 3.8434097126158324e-05
+          },
+          "intelligent_tiering": {
+            "total_cost_usd": 0.2050851056409318,
+            "cost_items_usd": {
+              "storage": 0.1958219056409318,
+              "requests": 0.0055132,
+              "retrieval": 0.0,
+              "monitoring": 0.003750000000000002,
+              "early_deletion": 0.0,
+              "daily": 0.2050851056409318
+            },
+            "total_regret_usd": 0.03492126412033625,
+            "mean_regret_usd": 3.492126412033625e-05
+          },
+          "pricing_rule": {
+            "total_cost_usd": 0.18773127272881046,
+            "cost_items_usd": {
+              "storage": 0.16615984665798023,
+              "requests": 0.011645600000000002,
+              "retrieval": 0.009925826070830226,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.18773127272881046
+            },
+            "total_regret_usd": 0.017567431208214912,
+            "mean_regret_usd": 1.756743120821491e-05,
+            "accuracy_vs_oracle": 0.827
+          },
+          "recommender": {
+            "total_cost_usd": 0.18763901349526718,
+            "cost_items_usd": {
+              "storage": 0.16599637815104798,
+              "requests": 0.011646200000000002,
+              "retrieval": 0.009996435344219207,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.18763901349526715
+            },
+            "total_regret_usd": 0.017475171974671633,
+            "mean_regret_usd": 1.7475171974671633e-05,
+            "accuracy_vs_oracle": 0.825
+          },
+          "recommender_ablation": {
+            "total_cost_usd": 0.19573805084989965,
+            "cost_items_usd": {
+              "storage": 0.17946136717386543,
+              "requests": 0.009199000000000002,
+              "retrieval": 0.0070776836760342125,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.19573805084989968
+            },
+            "total_regret_usd": 0.0255742093293041,
+            "mean_regret_usd": 2.5574209329304097e-05,
+            "accuracy_vs_oracle": 0.604
+          }
+        },
+        "recommender_model": "classifier",
+        "recommender_ablation_model": "count",
+        "recommender_moved_share": 0.604,
+        "intelligent_tiering_objects_reaching_infrequent": 827,
+        "statistics": {
+          "friedman_regret": {
+            "test": "friedman",
+            "arms": [
+              "lifecycle",
+              "intelligent_tiering",
+              "recommender"
+            ],
+            "statistic": 328.7420000000002,
+            "p_value": 4.1170080396172105e-72,
+            "alpha": 0.05,
+            "significant": true,
+            "n": 1000
+          },
+          "pairwise_wilcoxon_regret": [
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "intelligent_tiering",
+              "statistic": 141939.0,
+              "p_value": 1.9434371928376303e-32,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 6.249999999999976e-06,
+              "rank_biserial": 0.4328111888111888,
+              "p_holm": 1.9434371928376303e-32,
+              "significant": true
+            },
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "recommender",
+              "statistic": 138344.0,
+              "p_value": 1.6903198847103302e-34,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 1.1529550817795093e-05,
+              "rank_biserial": 0.44717682317682317,
+              "p_holm": 3.3806397694206604e-34,
+              "significant": true
+            },
+            {
+              "arm_a": "intelligent_tiering",
+              "arm_b": "recommender",
+              "statistic": 135873.0,
+              "p_value": 5.80290311245277e-36,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 3.7500000000000776e-06,
+              "rank_biserial": 0.45705094905094906,
+              "p_holm": 1.740870933735831e-35,
+              "significant": true
+            }
+          ],
+          "mcnemar": {
+            "recommender_vs_always_standard": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 576,
+              "only_b_correct": 28,
+              "accuracy_a": 0.825,
+              "accuracy_b": 0.277,
+              "p_value": 4.0677336192718666e-134,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_always_standard_ia": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 249,
+              "only_b_correct": 147,
+              "accuracy_a": 0.825,
+              "accuracy_b": 0.723,
+              "p_value": 3.351440465726696e-07,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_pricing_rule": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 1,
+              "only_b_correct": 3,
+              "accuracy_a": 0.825,
+              "accuracy_b": 0.827,
+              "p_value": 0.625,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "recommender_vs_recommender_ablation": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 231,
+              "only_b_correct": 10,
+              "accuracy_a": 0.825,
+              "accuracy_b": 0.604,
+              "p_value": 8.914018517080392e-56,
+              "alpha": 0.05,
+              "significant": true
+            }
+          },
+          "bootstrap_savings": {
+            "recommender_vs_lifecycle": {
+              "total": 0.020958925151486694,
+              "ci_low": 0.017017259431088116,
+              "ci_high": 0.024938326625902906,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_intelligent_tiering": {
+              "total": 0.017446092145664616,
+              "ci_low": 0.013979942681549834,
+              "ci_high": 0.02096097618961841,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_always_standard": {
+              "total": 0.03686033167979494,
+              "ci_low": 0.03177292888068799,
+              "ci_high": 0.04211631643842903,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            }
+          },
+          "hypothesis_d": {
+            "arm": "recommender",
+            "against": "pricing_rule",
+            "wilcoxon_regret": {
+              "arm_a": "recommender",
+              "arm_b": "pricing_rule",
+              "statistic": 3.0,
+              "p_value": 0.4652088184521418,
+              "n_nonzero_pairs": 4,
+              "median_difference": 0.0,
+              "rank_biserial": -0.4,
+              "p_holm": 0.4652088184521418,
+              "significant": false
+            },
+            "mcnemar": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 1,
+              "only_b_correct": 3,
+              "accuracy_a": 0.825,
+              "accuracy_b": 0.827,
+              "p_value": 0.625,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "bootstrap_saving": {
+              "total": 9.225923354327669e-05,
+              "ci_low": -4.5081609673797705e-06,
+              "ci_high": 0.0002730222101427612,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "total_regret_usd": {
+              "recommender": 0.017475171974671633,
+              "pricing_rule": 0.017567431208214912
+            },
+            "arm_lower_regret": true,
+            "arm_significantly_lower_regret": false
+          }
+        },
+        "forecasting_and_savings_estimate": {
+          "horizon_days": 38,
+          "actual_total_cost_usd": 0.14827890202359087,
+          "realised_saving_usd": 0.03686033167979493,
+          "actual_min_daily_cost_usd": 0.0034734912284045184,
+          "mape_floor_usd": 0.0001,
+          "mape_days_below_floor": 0,
+          "model": {
+            "daily_cost_mape": 25.995083196977582,
+            "daily_cost_mase": 118.81154414331692,
+            "daily_cost_rmse": 0.0010003809390020158,
+            "forecast_total_cost_usd": 0.18511998563154797,
+            "estimated_saving_usd": 0.0016866460769612587,
+            "saving_mae_per_moved_object_usd": 6.51050433789571e-05
+          },
+          "naive": {
+            "daily_cost_mape": 6.429558439359161,
+            "daily_cost_mase": 31.704835346426172,
+            "daily_cost_rmse": 0.00035406594953526626,
+            "forecast_total_cost_usd": 0.13862546667937176,
+            "estimated_saving_usd": 0.04694976702401414,
+            "saving_mae_per_moved_object_usd": 1.6704363152680814e-05
+          },
+          "model_beats_naive_mape": false,
+          "model_beats_naive_mase": false,
+          "model_beats_naive_saving_mae": false,
+          "daily_abs_error_test": {
+            "test": "wilcoxon_signed_rank_abs_error",
+            "n_pairs": 38,
+            "n_nonzero_pairs": 38,
+            "p_value": 9.742406246043285e-07,
+            "alpha": 0.05,
+            "median_difference_a_minus_b": 0.0008959769982707457,
+            "rank_biserial": 0.9109311740890689,
+            "significant": true,
+            "lower_error": "naive"
+          },
+          "model_significantly_better_than_naive": false
+        },
+        "success": {
+          "beats": {
+            "lifecycle": true,
+            "intelligent_tiering": true
+          },
+          "success": true
+        }
+      },
+      "holdout_h2": {
+        "cohort": "holdout_h2",
+        "process": "bursty",
+        "n_objects": 1000,
+        "oracle": {
+          "share_standard_ia": 0.063,
+          "total_cost_usd": 0.2280218525137257
+        },
+        "arms": {
+          "always_standard": {
+            "total_cost_usd": 0.23367251462075858,
+            "cost_items_usd": {
+              "storage": 0.2197325146207586,
+              "requests": 0.013940000000000001,
+              "retrieval": 0.0,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.2336725146207586
+            },
+            "total_regret_usd": 0.0056506621070329085,
+            "mean_regret_usd": 5.650662107032909e-06,
+            "accuracy_vs_oracle": 0.937
+          },
+          "always_standard_ia": {
+            "total_cost_usd": 1.5105240523758343,
+            "cost_items_usd": {
+              "storage": 0.1194198449025862,
+              "requests": 0.032350000000000004,
+              "retrieval": 1.3587542074732484,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 1.5105240523758345
+            },
+            "total_regret_usd": 1.2825021998621087,
+            "mean_regret_usd": 0.0012825021998621087,
+            "accuracy_vs_oracle": 0.063
+          },
+          "lifecycle": {
+            "total_cost_usd": 0.6676708362495012,
+            "cost_items_usd": {
+              "storage": 0.18629495804803448,
+              "requests": 0.0283452,
+              "retrieval": 0.4530306782014668,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.6676708362495013
+            },
+            "total_regret_usd": 0.4396489837357756,
+            "mean_regret_usd": 0.0004396489837357756
+          },
+          "intelligent_tiering": {
+            "total_cost_usd": 0.23279036996174604,
+            "cost_items_usd": {
+              "storage": 0.21510036996174603,
+              "requests": 0.013940000000000001,
+              "retrieval": 0.0,
+              "monitoring": 0.003750000000000002,
+              "early_deletion": 0.0,
+              "daily": 0.232790369961746
+            },
+            "total_regret_usd": 0.00476851744802035,
+            "mean_regret_usd": 4.76851744802035e-06
+          },
+          "pricing_rule": {
+            "total_cost_usd": 0.9497970403024175,
+            "cost_items_usd": {
+              "storage": 0.16561563591184095,
+              "requests": 0.026740800000000002,
+              "retrieval": 0.7574406043905765,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.9497970403024175
+            },
+            "total_regret_usd": 0.7217751877886918,
+            "mean_regret_usd": 0.0007217751877886917,
+            "accuracy_vs_oracle": 0.457
+          },
+          "recommender": {
+            "total_cost_usd": 0.9489425192529335,
+            "cost_items_usd": {
+              "storage": 0.16568521898221222,
+              "requests": 0.026625,
+              "retrieval": 0.7566323002707213,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.9489425192529335
+            },
+            "total_regret_usd": 0.7209206667392078,
+            "mean_regret_usd": 0.0007209206667392079,
+            "accuracy_vs_oracle": 0.461
+          },
+          "recommender_ablation": {
+            "total_cost_usd": 0.7791060460531907,
+            "cost_items_usd": {
+              "storage": 0.17593382711727173,
+              "requests": 0.0221592,
+              "retrieval": 0.5810130189359188,
+              "monitoring": 0.0,
+              "early_deletion": 0.0,
+              "daily": 0.7791060460531907
+            },
+            "total_regret_usd": 0.5510841935394648,
+            "mean_regret_usd": 0.0005510841935394648,
+            "accuracy_vs_oracle": 0.635
+          }
+        },
+        "recommender_model": "classifier",
+        "recommender_ablation_model": "count",
+        "recommender_moved_share": 0.592,
+        "intelligent_tiering_objects_reaching_infrequent": 256,
+        "statistics": {
+          "friedman_regret": {
+            "test": "friedman",
+            "arms": [
+              "lifecycle",
+              "intelligent_tiering",
+              "recommender"
+            ],
+            "statistic": 194.41799999999967,
+            "p_value": 6.062722755380479e-43,
+            "alpha": 0.05,
+            "significant": true,
+            "n": 1000
+          },
+          "pairwise_wilcoxon_regret": [
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "intelligent_tiering",
+              "statistic": 58369.0,
+              "p_value": 6.058484717582172e-98,
+              "n_nonzero_pairs": 1000,
+              "median_difference": 0.00010674062585961074,
+              "rank_biserial": 0.7667572427572428,
+              "p_holm": 1.8175454152746517e-97,
+              "significant": true
+            },
+            {
+              "arm_a": "lifecycle",
+              "arm_b": "recommender",
+              "statistic": 186830.0,
+              "p_value": 3.862956503748995e-12,
+              "n_nonzero_pairs": 1000,
+              "median_difference": -1.4068068237416424e-05,
+              "rank_biserial": -0.25342657342657343,
+              "p_holm": 3.862956503748995e-12,
+              "significant": true
+            },
+            {
+              "arm_a": "intelligent_tiering",
+              "arm_b": "recommender",
+              "statistic": 89521.0,
+              "p_value": 2.688450526403584e-69,
+              "n_nonzero_pairs": 1000,
+              "median_difference": -9.282636719271537e-05,
+              "rank_biserial": -0.6422737262737263,
+              "p_holm": 5.376901052807168e-69,
+              "significant": true
+            }
+          ],
+          "mcnemar": {
+            "recommender_vs_always_standard": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 58,
+              "only_b_correct": 534,
+              "accuracy_a": 0.461,
+              "accuracy_b": 0.937,
+              "p_value": 2.0442657925718867e-97,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_always_standard_ia": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 403,
+              "only_b_correct": 5,
+              "accuracy_a": 0.461,
+              "accuracy_b": 0.063,
+              "p_value": 2.815932749819321e-112,
+              "alpha": 0.05,
+              "significant": true
+            },
+            "recommender_vs_pricing_rule": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 5,
+              "only_b_correct": 1,
+              "accuracy_a": 0.461,
+              "accuracy_b": 0.457,
+              "p_value": 0.21875,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "recommender_vs_recommender_ablation": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 18,
+              "only_b_correct": 192,
+              "accuracy_a": 0.461,
+              "accuracy_b": 0.635,
+              "p_value": 6.23725894927579e-38,
+              "alpha": 0.05,
+              "significant": true
+            }
+          },
+          "bootstrap_savings": {
+            "recommender_vs_lifecycle": {
+              "total": -0.2812716830034323,
+              "ci_low": -0.3615026303128217,
+              "ci_high": -0.20217883015651766,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_intelligent_tiering": {
+              "total": -0.7161521492911875,
+              "ci_low": -0.8185846261753963,
+              "ci_high": -0.6223021639153158,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "recommender_vs_always_standard": {
+              "total": -0.7152700046321749,
+              "ci_low": -0.8177031037763064,
+              "ci_high": -0.6213775677788949,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            }
+          },
+          "hypothesis_d": {
+            "arm": "recommender",
+            "against": "pricing_rule",
+            "wilcoxon_regret": {
+              "arm_a": "recommender",
+              "arm_b": "pricing_rule",
+              "statistic": 1.0,
+              "p_value": 0.046399461870904594,
+              "n_nonzero_pairs": 6,
+              "median_difference": 0.0,
+              "rank_biserial": -0.9047619047619048,
+              "p_holm": 0.046399461870904594,
+              "significant": true
+            },
+            "mcnemar": {
+              "test": "mcnemar_exact",
+              "only_a_correct": 5,
+              "only_b_correct": 1,
+              "accuracy_a": 0.461,
+              "accuracy_b": 0.457,
+              "p_value": 0.21875,
+              "alpha": 0.05,
+              "significant": false
+            },
+            "bootstrap_saving": {
+              "total": 0.0008545210494838654,
+              "ci_low": 0.00014600287419781093,
+              "ci_high": 0.0017375717354542201,
+              "confidence": 0.95,
+              "n_resamples": 10000
+            },
+            "total_regret_usd": {
+              "recommender": 0.7209206667392078,
+              "pricing_rule": 0.7217751877886918
+            },
+            "arm_lower_regret": true,
+            "arm_significantly_lower_regret": true
+          }
+        },
+        "forecasting_and_savings_estimate": {
+          "horizon_days": 38,
+          "actual_total_cost_usd": 0.9084247058674825,
+          "realised_saving_usd": -0.7152700046321749,
+          "actual_min_daily_cost_usd": 0.018652244650997723,
+          "mape_floor_usd": 0.0001,
+          "mape_days_below_floor": 0,
+          "model": {
+            "daily_cost_mape": 78.83593788805263,
+            "daily_cost_mase": 1213.0581340565836,
+            "daily_cost_rmse": 0.01924232303352729,
+            "forecast_total_cost_usd": 0.18932384399873997,
+            "estimated_saving_usd": 0.0035508751611112487,
+            "saving_mae_per_moved_object_usd": 0.0012257170705888215
+          },
+          "naive": {
+            "daily_cost_mape": 83.82553017571917,
+            "daily_cost_mase": 1287.8638668534443,
+            "daily_cost_rmse": 0.020391066385344363,
+            "forecast_total_cost_usd": 0.14497900559676097,
+            "estimated_saving_usd": 0.04812729563854635,
+            "saving_mae_per_moved_object_usd": 0.0012895224666735158
+          },
+          "model_beats_naive_mape": true,
+          "model_beats_naive_mase": true,
+          "model_beats_naive_saving_mae": true,
+          "daily_abs_error_test": {
+            "test": "wilcoxon_signed_rank_abs_error",
+            "n_pairs": 38,
+            "n_nonzero_pairs": 38,
+            "p_value": 4.796113783425499e-09,
+            "alpha": 0.05,
+            "median_difference_a_minus_b": -0.0011669694316310264,
+            "rank_biserial": -1.0,
+            "significant": true,
+            "lower_error": "model"
+          },
+          "model_significantly_better_than_naive": true
+        },
+        "success": {
+          "beats": {
+            "lifecycle": false,
+            "intelligent_tiering": false
+          },
+          "success": false
+        }
+      }
+    },
+    "overall_success": {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    }
+  },
+  "repeat_summary": {
+    "test_development": {
+      "always_standard": {
+        "mean_total_regret_usd": 0.03464123464112662,
+        "sd_total_regret_usd": 0.0018351969455417756
+      },
+      "always_standard_ia": {
+        "mean_total_regret_usd": 3.1166094586771074,
+        "sd_total_regret_usd": 0.395470081065812
+      },
+      "lifecycle": {
+        "mean_total_regret_usd": 1.0741674565600068,
+        "sd_total_regret_usd": 0.1302931150713843
+      },
+      "intelligent_tiering": {
+        "mean_total_regret_usd": 0.025952533611483197,
+        "sd_total_regret_usd": 0.0011810534690330247
+      },
+      "pricing_rule": {
+        "mean_total_regret_usd": 0.03192789551513858,
+        "sd_total_regret_usd": 0.005219235176014777
+      },
+      "recommender": {
+        "mean_total_regret_usd": 0.03194705498653896,
+        "sd_total_regret_usd": 0.00515358915413029
+      },
+      "recommender_ablation": {
+        "mean_total_regret_usd": 0.03099062051056497,
+        "sd_total_regret_usd": 0.006435773062060678
+      },
+      "success_rate": 0.0,
+      "hypothesis_d": {
+        "recommender_significantly_lower_rate": 0.0,
+        "pricing_rule_significantly_lower_rate": 0.0,
+        "significant_rate": 0.0
+      },
+      "forecast_model_significantly_better_rate": 1.0,
+      "forecast_naive_significantly_better_rate": 0.0
+    },
+    "holdout_h1": {
+      "always_standard": {
+        "mean_total_regret_usd": 0.054961310438313926,
+        "sd_total_regret_usd": 0.0015535394121456213
+      },
+      "always_standard_ia": {
+        "mean_total_regret_usd": 0.03794362474598929,
+        "sd_total_regret_usd": 0.007089967695681677
+      },
+      "lifecycle": {
+        "mean_total_regret_usd": 0.03880376561111852,
+        "sd_total_regret_usd": 0.0005059339861184101
+      },
+      "intelligent_tiering": {
+        "mean_total_regret_usd": 0.03494861763599835,
+        "sd_total_regret_usd": 0.0011093876207143563
+      },
+      "pricing_rule": {
+        "mean_total_regret_usd": 0.0184303742153427,
+        "sd_total_regret_usd": 0.0007405619730412949
+      },
+      "recommender": {
+        "mean_total_regret_usd": 0.018204270832871194,
+        "sd_total_regret_usd": 0.0005493898537808918
+      },
+      "recommender_ablation": {
+        "mean_total_regret_usd": 0.028912807897125924,
+        "sd_total_regret_usd": 0.0032942029685806185
+      },
+      "success_rate": 1.0,
+      "hypothesis_d": {
+        "recommender_significantly_lower_rate": 0.2,
+        "pricing_rule_significantly_lower_rate": 0.0,
+        "significant_rate": 0.2
+      },
+      "forecast_model_significantly_better_rate": 0.0,
+      "forecast_naive_significantly_better_rate": 1.0
+    },
+    "holdout_h2": {
+      "always_standard": {
+        "mean_total_regret_usd": 0.005761941010494827,
+        "sd_total_regret_usd": 0.00040956467939992544
+      },
+      "always_standard_ia": {
+        "mean_total_regret_usd": 1.3087589415673544,
+        "sd_total_regret_usd": 0.04546121061445935
+      },
+      "lifecycle": {
+        "mean_total_regret_usd": 0.4529470606421537,
+        "sd_total_regret_usd": 0.0452604053638732
+      },
+      "intelligent_tiering": {
+        "mean_total_regret_usd": 0.0046166316848333154,
+        "sd_total_regret_usd": 0.0003521231808365808
+      },
+      "pricing_rule": {
+        "mean_total_regret_usd": 0.6688463157226298,
+        "sd_total_regret_usd": 0.0469295509808747
+      },
+      "recommender": {
+        "mean_total_regret_usd": 0.6690420009324821,
+        "sd_total_regret_usd": 0.04578751853346557
+      },
+      "recommender_ablation": {
+        "mean_total_regret_usd": 0.4503786983966901,
+        "sd_total_regret_usd": 0.07612753166806172
+      },
+      "success_rate": 0.0,
+      "hypothesis_d": {
+        "recommender_significantly_lower_rate": 0.4,
+        "pricing_rule_significantly_lower_rate": 0.0,
+        "significant_rate": 0.4
+      },
+      "forecast_model_significantly_better_rate": 1.0,
+      "forecast_naive_significantly_better_rate": 0.0
+    }
+  },
+  "overall_success_rate": 0.0,
+  "per_seed_overall_success": [
+    {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    },
+    {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    },
+    {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    },
+    {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    },
+    {
+      "rule": "recommender significantly beats Lifecycle and Intelligent-Tiering on at least 2 of 3 evaluation cohorts (CA2)",
+      "cohorts_won": 1,
+      "success": false
+    }
+  ]
+}

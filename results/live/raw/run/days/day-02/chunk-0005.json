@@ -1,0 +1,1 @@
+{"day": 2, "chunk": 5, "started_utc": "2026-10-12T06:01:40+00:00", "finished_utc": "2026-10-12T06:01:40+00:00", "objects": [{"object_id": "r2-holdout_h1-00962", "scheduled": 1, "arms": {"lifecycle": {"ok": 1, "bytes": 6218052, "errors": []}, "intelligent_tiering": {"ok": 1, "bytes": 6218052, "errors": []}, "recommender": {"ok": 1, "bytes": 6218052, "errors": []}}}]}

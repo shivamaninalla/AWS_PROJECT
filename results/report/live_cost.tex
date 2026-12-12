@@ -1,0 +1,24 @@
+\begin{table}[!htb]
+\centering
+\caption{Live evaluation run: cost of each arm over the 45-day window, and total cost regret of the live arms (US\$), per replicate and pooled.}
+\label{tab:live-cost}
+\small
+
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+\textbf{Arm} & \textbf{r0} & \textbf{r1} & \textbf{r2} & \textbf{Pooled} \\
+\hline
+Lifecycle & 0.2104 & 0.2116 & 0.2124 & 0.6344 \\
+Intelligent-Tiering & 0.2052 & 0.2063 & 0.2062 & 0.6176 \\
+Recommender & 0.1876 & 0.1899 & 0.1908 & 0.5683 \\
+Always Standard (modelled) & 0.2245 & 0.2272 & 0.2254 & 0.6771 \\
+Always Standard-IA (modelled) & 0.2170 & 0.2120 & 0.2126 & 0.6416 \\
+Pricing rule (modelled) & 0.1877 & 0.1908 & 0.1909 & 0.5694 \\
+Hindsight oracle (modelled) & 0.1702 & 0.1713 & 0.1724 & 0.5138 \\
+Regret: Lifecycle & 0.0402 & 0.0403 & 0.0401 & 0.1205 \\
+Regret: Intelligent-Tiering & 0.0350 & 0.0349 & 0.0338 & 0.1038 \\
+Regret: Recommender & 0.0175 & 0.0186 & 0.0184 & 0.0545 \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Live arms: derived (observed GETs and storage classes $\times$ published prices). Trivial baselines, pricing rule and oracle: modelled from the observed GETs.}
+\end{table}

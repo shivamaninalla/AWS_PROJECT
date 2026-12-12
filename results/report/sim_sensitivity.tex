@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+\centering
+\caption{Sensitivity analysis (seed 42): does the recommender meet the cohort success rule when one assumption is changed?}
+\label{tab:sim-sensitivity}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Changed setting} & \textbf{Development test} & \textbf{Holdout H1} & \textbf{Holdout H2} \\
+\hline
+Median object size (MB) = 1 & No & Yes & No \\
+Median object size (MB) = 4 & No & Yes & No \\
+Median object size (MB) = 16 & No & Yes & No \\
+H1 maximum initial rate (GETs/day) = 5 & No & Yes & No \\
+H1 maximum initial rate (GETs/day) = 20 & No & Yes & No \\
+H1 maximum initial rate (GETs/day) = 50 & No & Yes & No \\
+H1 share of never-read objects = 0 & No & Yes & No \\
+H1 share of never-read objects = 0.2 & No & Yes & No \\
+\hline
+\end{tabular}}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated.}
+\end{table}

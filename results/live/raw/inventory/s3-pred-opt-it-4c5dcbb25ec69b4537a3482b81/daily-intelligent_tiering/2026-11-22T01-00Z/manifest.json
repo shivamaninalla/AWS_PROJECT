@@ -1,0 +1,13 @@
+{
+  "sourceBucket" : "s3-pred-opt-it-4c5dcbb25ec69b4537a3482b81",
+  "destinationBucket" : "arn:aws:s3:::s3-pred-opt-results-d8aa9953c184cb392d3a905cf0",
+  "version" : "2016-11-30",
+  "creationTimestamp" : "1795309200000",
+  "fileFormat" : "CSV",
+  "fileSchema" : "Bucket, Key, Size, LastModifiedDate, ETag, StorageClass, IntelligentTieringAccessTier",
+  "files" : [ {
+    "key" : "inventory/s3-pred-opt-it-4c5dcbb25ec69b4537a3482b81/daily-intelligent_tiering/data/f9a524e4-40d8-4be4-919b-de1c66b26636.csv.gz",
+    "size" : 98342,
+    "MD5checksum" : "71152cf3be59566435db07f7cb6c7ace"
+  } ]
+}

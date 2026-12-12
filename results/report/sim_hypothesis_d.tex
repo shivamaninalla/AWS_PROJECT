@@ -1,0 +1,17 @@
+\begin{table}[!htb]
+\centering
+\caption{Hypothesis D: the recommender against the pricing rule, seed 42 (1,000 objects per cohort): two-sided Wilcoxon signed-rank $p$ on per-object regret; rank-biserial $r$ (positive: the recommender has lower regret); pairs with a non-zero difference; exact McNemar $p$ on correctness; total saving of the recommender over the pricing rule.}
+\label{tab:sim-hypothesis-d}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}lllrlll@{}}
+\hline
+\textbf{Cohort} & \textbf{Wilcoxon $p$} & \textbf{$r$} & \textbf{Pairs} & \textbf{McNemar $p$} & \textbf{Saving, US\$ [95\% CI]} & \textbf{Recommender lower} \\
+\hline
+Dev. & 0.686 & 0.20 & 5 & 1.000 & 0.00003 [-0.00001, 0.00009] & No \\
+H1 & 0.465 & 0.40 & 4 & 0.625 & 0.00009 [-0.00000, 0.00027] & No \\
+H2 & 0.046 & 0.90 & 6 & 0.219 & 0.00085 [0.00015, 0.00174] & Yes \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated. A separate test family of one comparison per cohort, so the Friedman and Holm results of hypotheses A and B are unchanged. Seeds where the recommender has significantly lower regret: Dev. 0 of 5, H1 1 of 5, H2 2 of 5.}
+\end{table}

@@ -1,0 +1,64 @@
+experiment:
+  name: "study"
+  description: "Standard vs Standard-IA recommender against Lifecycle and Intelligent-Tiering"
+  seed: 42
+  repeats: 5          # independent seeds; seed 42 is reported in full, all five summarised
+  live_replicates: 3  # live AWS run: seeds 42, 43, 44 run in parallel through the same three arms
+
+# Observation window on the simulated clock (day 0 = upload day).
+window_days: 45
+decision_day: 7                 # recommender sees days 0-6, decides on day 7
+lifecycle_transition_days: 30   # Lifecycle rule: Standard -> Standard-IA at 30 days
+end_of_window: "retain"         # "retain" or "delete" (see src/simulator/cost_engine.py)
+
+# Log-normal object sizes, all > 128 KB.
+sizes:
+  median_mb: 4.0
+  sigma: 1.0
+  max_mb: 64.0
+
+# 'train' is the training cohort. The first cohort after it is also used for
+# the shuffled-label leakage check.
+cohorts:
+  train:
+    process: "development"
+    n_objects: 3000
+    params:
+      mix: {hot: 0.2, warm: 0.3, cold: 0.5}
+      daily_rate_ranges: {hot: [1.0, 10.0], warm: [0.05, 0.5], cold: [0.0, 0.02]}
+  test_development:             # same process as training, new draws
+    process: "development"
+    n_objects: 1000
+    params:
+      mix: {hot: 0.2, warm: 0.3, cold: 0.5}
+      daily_rate_ranges: {hot: [1.0, 10.0], warm: [0.05, 0.5], cold: [0.0, 0.02]}
+  holdout_h1:                   # age-decaying NHPP (f4 + Zipf); also the live access schedule
+    process: "age_decay"
+    n_objects: 1000
+    params:
+      alpha: 1.1                # Muralidhar et al. (2014): week-old ~1/10 of day-old rate
+      tau_days: 1.0
+      zipf_exponent: 0.7        # Breslau et al. (1999): Zipf-like, 0.6-0.8
+      max_initial_rate: 20.0
+      never_accessed_fraction: 0.2
+  holdout_h2:                   # bursty ON/OFF MMPP-2 (stress test, not trace-based)
+    process: "bursty"
+    n_objects: 1000
+    params:
+      off_rate: 0.01
+      on_rate_range: [2.0, 10.0]
+      off_mean_days_range: [10.0, 25.0]
+      on_mean_days_range: [1.0, 2.0]
+
+recommender:
+  model: "classifier"     # primary model; the other type ("count") runs as the ablation arm
+  cv_folds: 5
+  hyperparameters:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.1
+
+statistics:
+  alpha: 0.05
+  bootstrap_resamples: 10000
+  friedman_arms: ["lifecycle", "intelligent_tiering", "recommender"]

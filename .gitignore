@@ -1,0 +1,21 @@
+# Terraform generated files
+**/.terraform/
+**/.build/
+
+# Environment and secrets
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+
+# Node generated files
+node_modules/
+
+# Build files
+target/

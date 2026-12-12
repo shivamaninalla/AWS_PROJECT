@@ -1,0 +1,26 @@
+{
+  "checked_on": "2026-10-17",
+  "checked_file": "configs/pricing.json",
+  "checked_file_sha256": "e9b0d85e54b98ac2dc11da405cfd1bea1fb78eba63eb17e7a3a28602f122bbb9",
+  "region": "eu-west-1 (EU (Ireland))",
+  "source": "AWS Price List Query API (aws pricing get-products --service-code AmazonS3, filtered by usagetype), OnDemand terms, effective date 2026-10-01T00:00:00Z",
+  "why_a_separate_file": "configs/pricing.json is frozen: its SHA-256 is recorded in plan/plan.json and run/start.json before the live run started on 2026-10-10. Writing the check date into that file would change its hash, so the check is recorded here and pricing.json is left unchanged.",
+  "rule_if_prices_change": "If AWS changes a price during the live window (2026-10-10 to 2026-11-23), the change is recorded in this file with its date and reported in the report. The analysis keeps the frozen prices; the study is not re-priced after results are seen.",
+  "items": [
+    {"pricing_json": "STANDARD.storage_gb_month", "value": 0.023, "aws_usagetype": "EU-TimedStorage-ByteHrs (first 50 TB)", "aws_price": "0.023 USD per GB-month", "match": true},
+    {"pricing_json": "STANDARD.get_per_1000", "value": 0.0004, "aws_usagetype": "EU-Requests-Tier2", "aws_price": "0.0000004 USD per request", "match": true},
+    {"pricing_json": "STANDARD.put_per_1000", "value": 0.005, "aws_usagetype": "EU-Requests-Tier1", "aws_price": "0.000005 USD per request", "match": true},
+    {"pricing_json": "STANDARD_IA.storage_gb_month", "value": 0.0125, "aws_usagetype": "EU-TimedStorage-SIA-ByteHrs", "aws_price": "0.0125 USD per GB-month", "match": true},
+    {"pricing_json": "STANDARD_IA.get_per_1000", "value": 0.001, "aws_usagetype": "EU-Requests-SIA-Tier2", "aws_price": "0.000001 USD per request", "match": true},
+    {"pricing_json": "STANDARD_IA.put_per_1000 (CopyObject on day 7)", "value": 0.01, "aws_usagetype": "EU-Requests-SIA-Tier1", "aws_price": "0.00001 USD per request", "match": true},
+    {"pricing_json": "STANDARD_IA.transition_in_per_1000 (Lifecycle transition)", "value": 0.01, "aws_usagetype": "EU-Requests-SIA-Tier1", "aws_price": "0.00001 USD per request", "match": true},
+    {"pricing_json": "STANDARD_IA.retrieval_per_gb", "value": 0.01, "aws_usagetype": "EU-Retrieval-SIA", "aws_price": "0.01 USD per GB", "match": true},
+    {"pricing_json": "INTELLIGENT_TIERING.storage_gb_month (Frequent Access tier)", "value": 0.023, "aws_usagetype": "EU-TimedStorage-INT-FA-ByteHrs (first 50 TB)", "aws_price": "0.023 USD per GB-month", "match": true},
+    {"pricing_json": "INTELLIGENT_TIERING.infrequent_storage_gb_month", "value": 0.0125, "aws_usagetype": "EU-TimedStorage-INT-IA-ByteHrs", "aws_price": "0.0125 USD per GB-month", "match": true},
+    {"pricing_json": "INTELLIGENT_TIERING.monitoring_per_1000_objects_month", "value": 0.0025, "aws_usagetype": "EU-Monitoring-Automation-INT", "aws_price": "0.0000025 USD per object per month", "match": true},
+    {"pricing_json": "INTELLIGENT_TIERING.get_per_1000", "value": 0.0004, "aws_usagetype": "EU-Requests-INT-Tier2", "aws_price": "0.0000004 USD per request", "match": true},
+    {"pricing_json": "INTELLIGENT_TIERING.put_per_1000", "value": 0.005, "aws_usagetype": "EU-Requests-INT-Tier1", "aws_price": "0.000005 USD per request", "match": true}
+  ],
+  "not_checked": "GLACIER_* entries (not used by the study) and INTELLIGENT_TIERING.transition_in_per_1000 (objects are uploaded straight to Intelligent-Tiering, so no transition into it is billed). Movement between Intelligent-Tiering access tiers has no per-request charge.",
+  "result": "All 13 prices used by the study match the eu-west-1 price list."
+}

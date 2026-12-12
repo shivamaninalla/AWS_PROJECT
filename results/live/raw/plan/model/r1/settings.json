@@ -1,0 +1,23 @@
+{
+  "model": "classifier",
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "learning_rate": 0.1,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9
+  },
+  "end_of_window": "retain",
+  "seed": 43,
+  "constant_prediction": null,
+  "features": [
+    "log_size_mb",
+    "gets_total",
+    "gets_day0",
+    "gets_last_1d",
+    "gets_last_3d",
+    "active_days",
+    "days_since_last_get",
+    "trend"
+  ]
+}

@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+\centering
+\caption{Simulated total cost regret (US\$ per 1,000 objects over 45 days), mean $\pm$ standard deviation over 5 seeds (42--46).}
+\label{tab:sim-regret}
+\small
+
+\begin{tabular}{@{}lrrr@{}}
+\hline
+\textbf{Arm} & \textbf{Development test} & \textbf{Holdout H1} & \textbf{Holdout H2} \\
+\hline
+Always Standard & 0.0346 $\pm$ 0.0018 & 0.0550 $\pm$ 0.0016 & 0.0058 $\pm$ 0.0004 \\
+Always Standard-IA & 3.1166 $\pm$ 0.3955 & 0.0379 $\pm$ 0.0071 & 1.3088 $\pm$ 0.0455 \\
+Lifecycle & 1.0742 $\pm$ 0.1303 & 0.0388 $\pm$ 0.0005 & 0.4529 $\pm$ 0.0453 \\
+Intelligent-Tiering & 0.0260 $\pm$ 0.0012 & 0.0349 $\pm$ 0.0011 & 0.0046 $\pm$ 0.0004 \\
+Pricing rule & 0.0319 $\pm$ 0.0052 & 0.0184 $\pm$ 0.0007 & 0.6688 $\pm$ 0.0469 \\
+Recommender (classifier) & 0.0319 $\pm$ 0.0052 & 0.0182 $\pm$ 0.0005 & 0.6690 $\pm$ 0.0458 \\
+Ablation (count model) & 0.0310 $\pm$ 0.0064 & 0.0289 $\pm$ 0.0033 & 0.4504 $\pm$ 0.0761 \\
+Seeds meeting success rule & 0 of 5 & 5 of 5 & 0 of 5 \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Simulated. Regret is the cost of an arm minus the cost of the class that was cheapest in hindsight, summed over the objects of the cohort.}
+\end{table}

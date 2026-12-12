@@ -1,0 +1,1183 @@
+{
+  "status": "exploratory: the frozen study and the live run use 0.5",
+  "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "summary": {
+    "test_development": {
+      "0.3": {
+        "mean_total_regret_usd": 0.03740721317560501,
+        "mean_moved_share": 0.5292,
+        "mean_accuracy_vs_oracle": 0.8672000000000001,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 4
+      },
+      "0.4": {
+        "mean_total_regret_usd": 0.03391352886538081,
+        "mean_moved_share": 0.5178,
+        "mean_accuracy_vs_oracle": 0.8737999999999999,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.5": {
+        "mean_total_regret_usd": 0.03194705498653896,
+        "mean_moved_share": 0.5090000000000001,
+        "mean_accuracy_vs_oracle": 0.8725999999999999,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.6": {
+        "mean_total_regret_usd": 0.03198189841178156,
+        "mean_moved_share": 0.5004,
+        "mean_accuracy_vs_oracle": 0.8708,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 1
+      },
+      "0.7": {
+        "mean_total_regret_usd": 0.03302051910051502,
+        "mean_moved_share": 0.47680000000000006,
+        "mean_accuracy_vs_oracle": 0.8556000000000001,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 3
+      },
+      "mean_pricing_rule_regret_usd": 0.03192789551513858,
+      "mean_intelligent_tiering_regret_usd": 0.025952533611483197
+    },
+    "holdout_h1": {
+      "0.3": {
+        "mean_total_regret_usd": 0.01684295096123725,
+        "mean_moved_share": 0.6332,
+        "mean_accuracy_vs_oracle": 0.8251999999999999,
+        "seeds_meeting_success_rule": 5,
+        "seeds_recommender_lower_than_pricing_rule": 5,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.4": {
+        "mean_total_regret_usd": 0.017916995065764486,
+        "mean_moved_share": 0.6132,
+        "mean_accuracy_vs_oracle": 0.8211999999999999,
+        "seeds_meeting_success_rule": 5,
+        "seeds_recommender_lower_than_pricing_rule": 4,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.5": {
+        "mean_total_regret_usd": 0.018204270832871194,
+        "mean_moved_share": 0.6037999999999999,
+        "mean_accuracy_vs_oracle": 0.8154,
+        "seeds_meeting_success_rule": 5,
+        "seeds_recommender_lower_than_pricing_rule": 1,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.6": {
+        "mean_total_regret_usd": 0.018835930726858824,
+        "mean_moved_share": 0.5917999999999999,
+        "mean_accuracy_vs_oracle": 0.8078,
+        "seeds_meeting_success_rule": 5,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 2
+      },
+      "0.7": {
+        "mean_total_regret_usd": 0.021446002716084565,
+        "mean_moved_share": 0.5568,
+        "mean_accuracy_vs_oracle": 0.7752000000000001,
+        "seeds_meeting_success_rule": 5,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 5
+      },
+      "mean_pricing_rule_regret_usd": 0.0184303742153427,
+      "mean_intelligent_tiering_regret_usd": 0.03494861763599835
+    },
+    "holdout_h2": {
+      "0.3": {
+        "mean_total_regret_usd": 0.6740366202189744,
+        "mean_moved_share": 0.5848,
+        "mean_accuracy_vs_oracle": 0.48,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 3
+      },
+      "0.4": {
+        "mean_total_regret_usd": 0.6710423901616043,
+        "mean_moved_share": 0.581,
+        "mean_accuracy_vs_oracle": 0.483,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 0,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.5": {
+        "mean_total_regret_usd": 0.6690420009324821,
+        "mean_moved_share": 0.5753999999999999,
+        "mean_accuracy_vs_oracle": 0.48819999999999997,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 2,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.6": {
+        "mean_total_regret_usd": 0.6637086894581848,
+        "mean_moved_share": 0.5648000000000001,
+        "mean_accuracy_vs_oracle": 0.4972,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 5,
+        "seeds_pricing_rule_lower": 0
+      },
+      "0.7": {
+        "mean_total_regret_usd": 0.6190126204632046,
+        "mean_moved_share": 0.5362000000000001,
+        "mean_accuracy_vs_oracle": 0.5182,
+        "seeds_meeting_success_rule": 0,
+        "seeds_recommender_lower_than_pricing_rule": 5,
+        "seeds_pricing_rule_lower": 0
+      },
+      "mean_pricing_rule_regret_usd": 0.6688463157226298,
+      "mean_intelligent_tiering_regret_usd": 0.0046166316848333154
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "cohorts": {
+        "test_development": {
+          "lifecycle_regret_usd": 0.9698027968660332,
+          "intelligent_tiering_regret_usd": 0.026418162189353993,
+          "pricing_rule_regret_usd": 0.03959570810561329,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.577,
+              "accuracy_vs_oracle": 0.858,
+              "total_regret_usd": 0.04478901099498793,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.569,
+              "accuracy_vs_oracle": 0.862,
+              "total_regret_usd": 0.04384461818090751,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.553,
+              "accuracy_vs_oracle": 0.864,
+              "total_regret_usd": 0.039566559831067175,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.545,
+              "accuracy_vs_oracle": 0.864,
+              "total_regret_usd": 0.039273299577973035,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.512,
+              "accuracy_vs_oracle": 0.843,
+              "total_regret_usd": 0.040342646692966666,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        },
+        "holdout_h1": {
+          "lifecycle_regret_usd": 0.03843409712615833,
+          "intelligent_tiering_regret_usd": 0.03492126412033625,
+          "pricing_rule_regret_usd": 0.017567431208214912,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.635,
+              "accuracy_vs_oracle": 0.84,
+              "total_regret_usd": 0.016072243382490428,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.61,
+              "accuracy_vs_oracle": 0.831,
+              "total_regret_usd": 0.017284838056878745,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.604,
+              "accuracy_vs_oracle": 0.825,
+              "total_regret_usd": 0.017475171974671633,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.594,
+              "accuracy_vs_oracle": 0.817,
+              "total_regret_usd": 0.018299880574382844,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.7": {
+              "moved_share": 0.553,
+              "accuracy_vs_oracle": 0.778,
+              "total_regret_usd": 0.02184300899804905,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h2": {
+          "lifecycle_regret_usd": 0.4396489837357756,
+          "intelligent_tiering_regret_usd": 0.00476851744802035,
+          "pricing_rule_regret_usd": 0.7217751877886918,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.604,
+              "accuracy_vs_oracle": 0.453,
+              "total_regret_usd": 0.7288354291028466,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.599,
+              "accuracy_vs_oracle": 0.456,
+              "total_regret_usd": 0.7218379253361387,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.592,
+              "accuracy_vs_oracle": 0.461,
+              "total_regret_usd": 0.7209206667392078,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.588,
+              "accuracy_vs_oracle": 0.465,
+              "total_regret_usd": 0.7179894838279481,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.545,
+              "accuracy_vs_oracle": 0.498,
+              "total_regret_usd": 0.6419570822713423,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "cohorts": {
+        "test_development": {
+          "lifecycle_regret_usd": 1.2827738707175262,
+          "intelligent_tiering_regret_usd": 0.025423025443084907,
+          "pricing_rule_regret_usd": 0.03014004281691536,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.508,
+              "accuracy_vs_oracle": 0.858,
+              "total_regret_usd": 0.03793533134408146,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.492,
+              "accuracy_vs_oracle": 0.868,
+              "total_regret_usd": 0.033903584593077754,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.481,
+              "accuracy_vs_oracle": 0.867,
+              "total_regret_usd": 0.029621479416384544,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.472,
+              "accuracy_vs_oracle": 0.866,
+              "total_regret_usd": 0.029814588745871187,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.453,
+              "accuracy_vs_oracle": 0.853,
+              "total_regret_usd": 0.03111158337965906,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        },
+        "holdout_h1": {
+          "lifecycle_regret_usd": 0.03903040710522793,
+          "intelligent_tiering_regret_usd": 0.03486605703778639,
+          "pricing_rule_regret_usd": 0.019438173294081908,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.627,
+              "accuracy_vs_oracle": 0.813,
+              "total_regret_usd": 0.017160347534779824,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.609,
+              "accuracy_vs_oracle": 0.807,
+              "total_regret_usd": 0.018087960969546804,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.597,
+              "accuracy_vs_oracle": 0.799,
+              "total_regret_usd": 0.018626299307528505,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.582,
+              "accuracy_vs_oracle": 0.792,
+              "total_regret_usd": 0.0190610053010825,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.555,
+              "accuracy_vs_oracle": 0.767,
+              "total_regret_usd": 0.02042141034539006,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h2": {
+          "lifecycle_regret_usd": 0.5333362924496554,
+          "intelligent_tiering_regret_usd": 0.004969710318789999,
+          "pricing_rule_regret_usd": 0.7143212350959045,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.584,
+              "accuracy_vs_oracle": 0.472,
+              "total_regret_usd": 0.7160099809721496,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.581,
+              "accuracy_vs_oracle": 0.475,
+              "total_regret_usd": 0.7157263184553009,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.573,
+              "accuracy_vs_oracle": 0.483,
+              "total_regret_usd": 0.713946722335453,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.564,
+              "accuracy_vs_oracle": 0.49,
+              "total_regret_usd": 0.7123699868999545,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.543,
+              "accuracy_vs_oracle": 0.503,
+              "total_regret_usd": 0.6988538230434742,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "cohorts": {
+        "test_development": {
+          "lifecycle_regret_usd": 1.0948016382684453,
+          "intelligent_tiering_regret_usd": 0.02493499324213117,
+          "pricing_rule_regret_usd": 0.03146926428745203,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.508,
+              "accuracy_vs_oracle": 0.869,
+              "total_regret_usd": 0.0352722912962649,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.495,
+              "accuracy_vs_oracle": 0.88,
+              "total_regret_usd": 0.03170818785833679,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.489,
+              "accuracy_vs_oracle": 0.874,
+              "total_regret_usd": 0.03179702679887898,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.481,
+              "accuracy_vs_oracle": 0.87,
+              "total_regret_usd": 0.03155774455643483,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.7": {
+              "moved_share": 0.447,
+              "accuracy_vs_oracle": 0.852,
+              "total_regret_usd": 0.031969938727758454,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h1": {
+          "lifecycle_regret_usd": 0.038277498566229265,
+          "intelligent_tiering_regret_usd": 0.03368669338324479,
+          "pricing_rule_regret_usd": 0.018548286809346826,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.638,
+              "accuracy_vs_oracle": 0.825,
+              "total_regret_usd": 0.01710432079147175,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.622,
+              "accuracy_vs_oracle": 0.827,
+              "total_regret_usd": 0.018049232859380544,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.61,
+              "accuracy_vs_oracle": 0.823,
+              "total_regret_usd": 0.01839720924934074,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.603,
+              "accuracy_vs_oracle": 0.818,
+              "total_regret_usd": 0.01849121990327537,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.549,
+              "accuracy_vs_oracle": 0.766,
+              "total_regret_usd": 0.022183059834147246,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h2": {
+          "lifecycle_regret_usd": 0.43329056334825977,
+          "intelligent_tiering_regret_usd": 0.004847583918702603,
+          "pricing_rule_regret_usd": 0.6478529771759447,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.579,
+              "accuracy_vs_oracle": 0.488,
+              "total_regret_usd": 0.6540686354441647,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.573,
+              "accuracy_vs_oracle": 0.492,
+              "total_regret_usd": 0.647671661527456,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.566,
+              "accuracy_vs_oracle": 0.499,
+              "total_regret_usd": 0.646802919226293,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.556,
+              "accuracy_vs_oracle": 0.509,
+              "total_regret_usd": 0.6394856498087611,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.52,
+              "accuracy_vs_oracle": 0.533,
+              "total_regret_usd": 0.5794965302646492,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "cohorts": {
+        "test_development": {
+          "lifecycle_regret_usd": 0.960378753585744,
+          "intelligent_tiering_regret_usd": 0.025177523760711397,
+          "pricing_rule_regret_usd": 0.025213223737221957,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.523,
+              "accuracy_vs_oracle": 0.876,
+              "total_regret_usd": 0.03075863248745948,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.514,
+              "accuracy_vs_oracle": 0.879,
+              "total_regret_usd": 0.026988411008469014,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.51,
+              "accuracy_vs_oracle": 0.881,
+              "total_regret_usd": 0.025533203792595865,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.501,
+              "accuracy_vs_oracle": 0.882,
+              "total_regret_usd": 0.02537390945533067,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.476,
+              "accuracy_vs_oracle": 0.863,
+              "total_regret_usd": 0.027075735571184006,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h1": {
+          "lifecycle_regret_usd": 0.038729193016837166,
+          "intelligent_tiering_regret_usd": 0.03454321284518317,
+          "pricing_rule_regret_usd": 0.01873772184020467,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.626,
+              "accuracy_vs_oracle": 0.819,
+              "total_regret_usd": 0.016519222768924757,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.602,
+              "accuracy_vs_oracle": 0.813,
+              "total_regret_usd": 0.018528779277642442,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.595,
+              "accuracy_vs_oracle": 0.81,
+              "total_regret_usd": 0.01873772184020467,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.585,
+              "accuracy_vs_oracle": 0.806,
+              "total_regret_usd": 0.01925947063111029,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.548,
+              "accuracy_vs_oracle": 0.773,
+              "total_regret_usd": 0.021967847417764738,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h2": {
+          "lifecycle_regret_usd": 0.43388529183589075,
+          "intelligent_tiering_regret_usd": 0.004358453952501337,
+          "pricing_rule_regret_usd": 0.6460028019678172,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.585,
+              "accuracy_vs_oracle": 0.484,
+              "total_regret_usd": 0.6527691627332639,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.583,
+              "accuracy_vs_oracle": 0.486,
+              "total_regret_usd": 0.6518028490510818,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.58,
+              "accuracy_vs_oracle": 0.489,
+              "total_regret_usd": 0.6460028019678172,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.569,
+              "accuracy_vs_oracle": 0.496,
+              "total_regret_usd": 0.6393912709173929,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.534,
+              "accuracy_vs_oracle": 0.527,
+              "total_regret_usd": 0.5842158736767169,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "cohorts": {
+        "test_development": {
+          "lifecycle_regret_usd": 1.063080223362285,
+          "intelligent_tiering_regret_usd": 0.027808963422134514,
+          "pricing_rule_regret_usd": 0.033221238628490274,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.53,
+              "accuracy_vs_oracle": 0.875,
+              "total_regret_usd": 0.03828079975523129,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.519,
+              "accuracy_vs_oracle": 0.88,
+              "total_regret_usd": 0.03312284268611297,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.512,
+              "accuracy_vs_oracle": 0.877,
+              "total_regret_usd": 0.033217005093768244,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.503,
+              "accuracy_vs_oracle": 0.872,
+              "total_regret_usd": 0.033889949723298105,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.496,
+              "accuracy_vs_oracle": 0.867,
+              "total_regret_usd": 0.034602691131006925,
+              "success": false,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h1": {
+          "lifecycle_regret_usd": 0.03954763224113994,
+          "intelligent_tiering_regret_usd": 0.036725860793441166,
+          "pricing_rule_regret_usd": 0.017860257924865185,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.64,
+              "accuracy_vs_oracle": 0.829,
+              "total_regret_usd": 0.017358620328519495,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.4": {
+              "moved_share": 0.623,
+              "accuracy_vs_oracle": 0.828,
+              "total_regret_usd": 0.017634164165373892,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.613,
+              "accuracy_vs_oracle": 0.82,
+              "total_regret_usd": 0.017784951792610436,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.595,
+              "accuracy_vs_oracle": 0.806,
+              "total_regret_usd": 0.019068077224443106,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.7": {
+              "moved_share": 0.579,
+              "accuracy_vs_oracle": 0.792,
+              "total_regret_usd": 0.02081468698507175,
+              "success": true,
+              "beats": {
+                "lifecycle": true,
+                "intelligent_tiering": true
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            }
+          }
+        },
+        "holdout_h2": {
+          "lifecycle_regret_usd": 0.42457417184118706,
+          "intelligent_tiering_regret_usd": 0.0041388927861522855,
+          "pricing_rule_regret_usd": 0.6142793765847907,
+          "thresholds": {
+            "0.3": {
+              "moved_share": 0.572,
+              "accuracy_vs_oracle": 0.503,
+              "total_regret_usd": 0.6184998928424477,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": true
+            },
+            "0.4": {
+              "moved_share": 0.569,
+              "accuracy_vs_oracle": 0.506,
+              "total_regret_usd": 0.6181731964380444,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.5": {
+              "moved_share": 0.566,
+              "accuracy_vs_oracle": 0.509,
+              "total_regret_usd": 0.61753689439364,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": false,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.6": {
+              "moved_share": 0.547,
+              "accuracy_vs_oracle": 0.526,
+              "total_regret_usd": 0.6093070558368676,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            },
+            "0.7": {
+              "moved_share": 0.539,
+              "accuracy_vs_oracle": 0.53,
+              "total_regret_usd": 0.5905397930598408,
+              "success": false,
+              "beats": {
+                "lifecycle": false,
+                "intelligent_tiering": false
+              },
+              "recommender_significantly_lower_than_pricing_rule": true,
+              "pricing_rule_significantly_lower": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

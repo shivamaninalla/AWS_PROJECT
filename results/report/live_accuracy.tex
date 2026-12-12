@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+\centering
+\caption{Live evaluation run: agreement with the hindsight oracle class. In brackets: exact McNemar $p$ for the recommender against that baseline.}
+\label{tab:live-accuracy}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+\textbf{Replicate} & \textbf{Recommender} & \textbf{Always Standard} & \textbf{Always Standard-IA} & \textbf{Oracle share IA} \\
+\hline
+r0 & 82.5\% & 27.7\% ($<$0.001) & 72.3\% ($<$0.001) & 72.3\% \\
+r1 & 79.9\% & 28.6\% ($<$0.001) & 71.4\% ($<$0.001) & 71.4\% \\
+r2 & 82.3\% & 26.3\% ($<$0.001) & 73.7\% ($<$0.001) & 73.7\% \\
+Pooled & 81.6\% & 27.5\% ($<$0.001) & 72.5\% ($<$0.001) & 72.5\% \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Correctness is judged on observed GETs.}
+\end{table}

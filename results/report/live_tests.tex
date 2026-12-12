@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+\centering
+\caption{Live evaluation run: tests on per-object regret of the recommender, per replicate and pooled. Columns as in Table~\ref{tab:sim-tests}.}
+\label{tab:live-tests}
+\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{tabular}{@{}llllrrll@{}}
+\hline
+\textbf{Replicate} & \textbf{Friedman $p$} & \textbf{Against} & \textbf{Holm $p$} & \textbf{$r$} & \textbf{Pairs} & \textbf{Saving, US\$ [95\% CI]} & \textbf{Success} \\
+\hline
+r0 & $<$0.001 & LC & $<$0.001 & 0.47 & 1000 & 0.0227 [0.0188, 0.0267] & Yes \\
+ &  & IT & $<$0.001 & 0.46 & 1000 & 0.0176 [0.0141, 0.0211] &  \\
+r1 & $<$0.001 & LC & $<$0.001 & 0.43 & 1000 & 0.0217 [0.0175, 0.0258] & Yes \\
+ &  & IT & $<$0.001 & 0.40 & 1000 & 0.0163 [0.0128, 0.0198] &  \\
+r2 & $<$0.001 & LC & $<$0.001 & 0.45 & 1000 & 0.0217 [0.0176, 0.0258] & Yes \\
+ &  & IT & $<$0.001 & 0.46 & 1000 & 0.0154 [0.0122, 0.0186] &  \\
+Pooled & $<$0.001 & LC & $<$0.001 & 0.45 & 3000 & 0.0660 [0.0589, 0.0733] & Yes \\
+ &  & IT & $<$0.001 & 0.44 & 3000 & 0.0493 [0.0434, 0.0553] &  \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize Derived from observed usage. LC: Lifecycle; IT: Intelligent-Tiering.}
+\end{table}
